@@ -79,8 +79,8 @@ This will commit all files that were changed and each will have the same message
 $ git commit name_of_file -am "Short_Message_indicating_changes"
 ```
 
-# Remote tracking and for Sharing your Branch with the World
-`git push` allows for tracking of your changes remotely (e.g. GitHub). Your project mates can see and/or do a `git pull` of your changes to their own branches.  The first time you do a git push you will create a new branch upstream (i.e. remotely) that is a copy of your local feature branch.  See below:
+# Remote tracking
+`git push` allows tracking of your changes remotely (e.g. GitHub). Anyone, especially your project mates, can see and/or do a `git pull` of your changes to their own branches.  The first time you do a git push you will create a new branch upstream (i.e. remotely) that is a copy of your local feature branch.  See below:
 ```
 $ git push origin yourfirstname_feature
 Enumerating objects: 5, done.
@@ -97,3 +97,6 @@ remote:
 To github.com:ChaoticDreamer/DistributedStonks.git
  * [new branch]      yourfirstname_feature -> yourfirstname_feature
 ```
+
+# Merging updates to your repo
+`git pull` TBD
