@@ -67,7 +67,33 @@ This will create a copy of the `develop` branch on your local machine. Then you 
 $ git checkout -b yourfirstname_feature develop
 Switched to a new branch 'yourfirstname_feature'
 ```
-Now you are ready to start working on your feature branch.  You can track each step in the implementation of your feature with `git commit` and `git push` allows for tracking of your changes remotely (in GitHub). Your project mates can see and/or do a `git pull` of your changes to their own branches.  The first time you do a git commit/push you will create a copy of your local feature branch upstream (i.e. remotely in GitHub). You can do this two-step process with one command by typing:
+Now you are ready to start working on your feature branch. 
+
+# Version Control with `git add` and `git commit`
+You can track each step in the implementation of your feature with `git add` and `git commit`.  You can do this two-step process with one command by typing using the flag `-am`:
 ```
-git commit -am "Short_Message_indicating_changes"
+$ git commit -am "Short_Message_indicating_changes"
+```
+This will commit all files that were changed and each will have the same message. If you want to provide a unique message per file or by directory, then you can add the name of the file or directory in your command
+```
+$ git commit name_of_file -am "Short_Message_indicating_changes"
+```
+
+# Remote tracking and for Sharing your Branch with the World
+`git push` allows for tracking of your changes remotely (e.g. GitHub). Your project mates can see and/or do a `git pull` of your changes to their own branches.  The first time you do a git push you will create a new branch upstream (i.e. remotely) that is a copy of your local feature branch.  See below:
+```
+$ git push origin yourfirstname_feature
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 562 bytes | 562.00 KiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+remote:
+remote: Create a pull request for 'yourfirstname_feature' on GitHub by visiting:
+remote:      https://github.com/ChaoticDreamer/DistributedStonks/pull/new/yourfirstname_feature
+remote:
+To github.com:ChaoticDreamer/DistributedStonks.git
+ * [new branch]      yourfirstname_feature -> yourfirstname_feature
 ```
