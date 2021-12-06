@@ -97,7 +97,7 @@ To github.com:ChaoticDreamer/DistributedStonks.git
  * [new branch]      yourfirstname_feature -> yourfirstname_feature
 ```
 
-# Fetching and Merging Updates with another Repository or Branch
+# Fetching and Merging with another Repository or Branch
 `git pull` is used to update a local repository or branch from a remote one.  Essentially, it will fetch (`git fetch`) the commits to performed to the remote branch and merge (`git merge`) them into your local branch, which has diverged from your local branch. For example, consider you are working on a feature in your local feature branch.  Your project mate has just fixed a bug and committed and merged the changes from her branch to a remote branch (such as develop).  You have the option of doing a `git pull` to add her bug fix to your code in the local branch.
 
 ```
