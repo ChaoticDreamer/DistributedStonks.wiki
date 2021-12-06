@@ -2,7 +2,7 @@ This page provides a quick guide with some references into using Git for the Dis
 
 
 # Setting up Git
-GitHub provides a [useful guide](https://github.com/git-guides/install-git) to installing Git on your OS (e.g. Windows, MacOS, Linux, etc).
+GitHub provides a [helpful guide](https://github.com/git-guides/install-git) to installing Git on your OS (e.g. Windows, MacOS, Linux, etc).
 
 # Git Clone Distributed Stonks repository
 Open a command-line terminal window; go to the location where you want the project to live on your machine (using `cd` /path/to/desired/location). Once there you can copy & paste the command below: 
@@ -25,7 +25,7 @@ You will see the second line:
 $ git branch
 * master
 ```
-But, that is not all of the branches. There are hidden ones. To see those, type:
+However, that is not all of the branches; there are hidden ones. To see those, type:
 ```
 $ git branch -a
 * master
@@ -39,7 +39,7 @@ You can have a look at the other branches, which are referred to as 'upstream' b
 ```
 $ git checkout origin/jenn_risk_beta 
 ```
-To begin working on a branch locally/downstream, you can do
+To begin working on a branch locally (i.e. downstream), you can do something like
 ```
 $ git checkout jenn_risk_beta
 ```
@@ -50,7 +50,6 @@ Branch 'jenn_risk_beta' set up to track remote branch 'jenn_risk_beta' from 'ori
 Switched to a new branch 'jenn_risk_beta'
 ```
 But, in the case of working collaboratively, it is best to open a new branch for the feature you would like to develop. 
-
 
 # Creating a new branch
  When creating a new branch you should consider using the following naming scheme:
@@ -70,11 +69,11 @@ Switched to a new branch 'yourfirstname_feature'
 Now you are ready to start working on your feature branch. 
 
 # Version Control with `git add` and `git commit`
-You can track each step in the implementation of your feature with `git add` and `git commit`.  You can do this two-step process with one command by typing using the flag `-am`:
+You can track each step in the implementation of your feature with `git add` and `git commit`.  This two-step process can be combined into one command by adding the flag `-am` as you see below:
 ```
 $ git commit -am "Short_Message_indicating_changes"
 ```
-This will commit all files that were changed and each will have the same message. If you want to provide a unique message per file or by directory, then you can add the name of the file or directory in your command
+This will commit all files that were changed and each will have the same message. If you want to provide a unique message per file or by directory, then you can add the name of the file or directory in your command like so
 ```
 $ git commit name_of_file -am "Short_Message_indicating_changes"
 ```
