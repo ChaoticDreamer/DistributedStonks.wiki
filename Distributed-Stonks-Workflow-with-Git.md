@@ -1,16 +1,16 @@
-This page provides a quick guide with some references into using Git for the Distributed Stonks Development Workflow.
+This page provides a quick guide along with some references into using Git for the Distributed Stonks Development Workflow.
 
 
 # Setting up Git
 GitHub provides a [helpful guide](https://github.com/git-guides/install-git) to installing Git on your OS (e.g. Windows, MacOS, Linux, etc).
 
-# Git Clone Distributed Stonks repository
+# Git Clone Distributed Stonks Repository
 Open a command-line terminal window; go to the location where you want the project to live on your machine (using `cd` /path/to/desired/location). Once there you can copy & paste the command below: 
 ```
 > git clone git@github.com:ChaoticDreamer/DistributedStonks.git
 ```
 
-# Viewing Remote and local Branches
+# Viewing Remote and Local Branches
 
 Now that you have a copy of the Distributed Stonks repo on your machine, you can go inside the project folder `DistributedStoncks` by typing:
 ```
@@ -52,10 +52,10 @@ Switched to a new branch 'jenn_risk_beta'
 But, in the case of working collaboratively, it is best to open a new branch for the feature you would like to develop. 
 
 # Creating a new branch
- When creating a new branch you should consider using the following naming scheme:
+ When creating a new branch to develop a new feature you should consider using the following naming scheme:
 ` yourfirstname_feature_name`
 
-Note: there are other naming schemes typically used when fixing a `bug` or performing a so-called `hot fix`.
+Note: there are other naming schemes typically used when opening a branch to fix a `bug` or perform a so-called `hot fix`. 
 
 As the Distributed Stonks app is still a prototype code, you can create your new local branch based on the code in the `develop` branch.  To do this, type
 ```
@@ -97,5 +97,10 @@ To github.com:ChaoticDreamer/DistributedStonks.git
  * [new branch]      yourfirstname_feature -> yourfirstname_feature
 ```
 
-# Merging updates to your repo
-`git pull` TBD
+# Fetching and Merging Updates with another Repository or Branch
+`git pull` is used to update a local repository or branch from a remote one.  Essentially, it will fetch (`git fetch`) the commits to performed to the remote branch and merge (`git merge`) them into your local branch, which has diverged from your local branch. For example, consider you are working on a feature in your local feature branch.  Your project mate has just fixed a bug and committed and merged the changes from her branch to a remote branch (such as develop).  You have the option of doing a `git pull` to add her bug fix to your code in the local branch.
+
+```
+git pull REMOTE-BRANCH-NAME LOCAL-BRANCH-NAME
+```
+In general, the `git pull` command has further options.  You can read more about them [here](https://git-scm.com/docs/git-pull).
