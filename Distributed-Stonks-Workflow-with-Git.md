@@ -1,4 +1,4 @@
-This page provides a quick guide along with some references into using Git for the Distributed Stonks Development Workflow.
+This page provides a quick and basic guide into using Git for the Distributed Stonks Development Workflow.
 
 
 # Setting up Git
@@ -98,7 +98,7 @@ To github.com:ChaoticDreamer/DistributedStonks.git
 ```
 
 # Fetching and Merging with another Repository or Branch
-`git pull` is used to update a local repository or branch from a remote one.  Essentially, it will fetch (`git fetch`) the commits to performed to the remote branch and merge (`git merge`) them into your local branch, which has diverged from your local branch. For example, consider you are working on a feature in your local feature branch.  Your project mate has just fixed a bug and committed and merged the changes from her branch to a remote branch (such as develop).  You have the option of doing a `git pull` to add her bug fix to your code in the local branch.
+`git pull` is used to update a local repository or branch from a remote one.  Essentially, it will fetch (`git fetch`) the commits performed to the remote branch and merge (`git merge`) them into your local branch. For example, consider you are working on a feature in your local feature branch.  Your project mate has just fixed a bug and has committed and merged the changes from her branch to a remote branch (such as develop).  You have the option of doing a `git pull` to add her bug fix to your code in the local branch.
 
 ```
 git pull REMOTE-BRANCH-NAME LOCAL-BRANCH-NAME
