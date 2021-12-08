@@ -105,4 +105,6 @@ git pull REMOTE-BRANCH-NAME LOCAL-BRANCH-NAME
 ```
 In general, the `git pull` command has further options.  You can read more about them [here](https://git-scm.com/docs/git-pull).
 
-Okay, so that's basically it.  What has been presented thus far are the common `git` commands used and will hopefully help you get started writing/modifying your software.  Stay tuned for more updates and tutorials!
+Okay, so that's basically it.  What has been presented thus far are the common `git` commands used. Hopefully, these tips will help you get started writing and modifying your software.  
+
+Stay tuned for more updates and tutorials!
