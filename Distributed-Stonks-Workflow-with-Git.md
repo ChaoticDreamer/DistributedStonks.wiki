@@ -69,14 +69,22 @@ Switched to a new branch 'yourfirstname_feature'
 Now you are ready to start working on your feature branch. 
 
 # Version Control with `git add` and `git commit`
-You can track each step in the implementation of your feature with `git add` and `git commit`.  This two-step process can be combined into one command by adding the flag `-am` as you see below:
+You can track each step in the implementation of your feature with `git add` and `git commit`.  The first command `git add` is used to  `stage` all of the files you want to commit; this could be new untracked files, modified files, or deleted files. You use it in the following way:
+```
+$ git add name_of_file1
+$ git add name_of_file2
+...
+```
+Once the files have been staged, then you can proceed with committing them using the following command along with a short message following the -m flag:
+```
+$ git commit -m "Short_Message_indicating_changes"
+```
+You can use the same message for all the staged files, or you can do the staging and commits in partitions with their own respective commit message.
+This two-step process can be combined into one command by adding the flag `-am`, where `-a` will commit all file changes and the `-m` is the commit message flag.  You can see an example below:
 ```
 $ git commit -am "Short_Message_indicating_changes"
 ```
-This will commit all files that were changed and each will have the same message. If you want to provide a unique message per file or by directory, then you can add the name of the file or directory in your command like so
-```
-$ git commit name_of_file -am "Short_Message_indicating_changes"
-```
+This will commit all files that were changed and each will have the same message. 
 
 # Remote tracking
 `git push` allows tracking of your changes remotely (e.g. GitHub). Anyone, especially your project mates, can see and/or do a `git pull` of your changes to their own branches.  The first time you do a git push you will create a new branch upstream (i.e. remotely) that is a copy of your local feature branch.  See below:
