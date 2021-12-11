@@ -85,7 +85,7 @@ This two-step process can be combined into one command by adding the flag `-am`,
 ```
 $ git commit -am "Short_Message_indicating_changes"
 ```
-This will commit all files that were changed and each will have the same message. 
+Each file committed will have the same message. 
 
 # Remote tracking
 `git push` allows tracking of your changes remotely (e.g. GitHub). Anyone, especially your project mates, can see and/or do a `git pull` of your changes to their own branches.  The first time you do a git push you will create a new branch upstream (i.e. remotely) that is a copy of your local feature branch.  See below:
