@@ -79,7 +79,7 @@ Once the files have been staged, then you can proceed with committing them using
 ```
 $ git commit -m "Short_Message_indicating_changes"
 ```
-You can use the same message for all the staged files, or you can do the staging and commits in partitions with their own respective commit message.
+You can use the same message for all the staged files. Another option is to do the staging and commits in partitions with their own respective commit message.
 
 This two-step process can be combined into one command by adding the flag `-am`, where the addition of `-a` will commit all file changes ( see an example below):
 ```
