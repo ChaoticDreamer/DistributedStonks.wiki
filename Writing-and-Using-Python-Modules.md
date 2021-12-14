@@ -19,7 +19,7 @@ tutorial_python_modules % python3.9 module_greetings.py
 ```
 But, it won't print anything to screen because the function `say_hello` hasn't been called anywhere in the module. 
 
-You can add more content to a python module such as variables (e.g. strings, lists, tuples, dictionaries), functions, and classes.  Again the idea is that module is a subprogram for performing a specific task of the application.  In the next section, we see how to import a module.
+You can add more content to a python module such as variables (e.g. strings, lists, tuples, dictionaries), functions, and classes.  Again the idea is that a module is a subprogram for performing a specific task of the application.  In the next section, we see how to import a module.
 
 # Importing a Python Module
 
