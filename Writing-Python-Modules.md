@@ -12,11 +12,11 @@ In Python, a module is a `.py` file containing Python definitions and statements
 def say_hello(name):
    print("Hello, {}".format(name))
 ```
-Now save the file as `module_greetings.py`. 
+Now save the file as `module_greetings.py`. And voila, there is your python module.  You can add more content to a python module such as variables, functions, and classes.  Again the idea is that module is a subprogram for performing a specific task of the application.  In the next section, we see how to import a module.
 
 # Importing a Python Module
 
-Then open a Python Interpreter (e.g. python3.9 or ipython).  At the command prompt, import the module `module_greetings.py` by typing 
+For the first example of importing a python module, let's open a Python Interpreter (e.g. python3.9 or ipython) to run an interactive Python session.  At the command prompt, import the module `module_greetings.py` by typing 
 
 ```
 >>> import module_greetings
