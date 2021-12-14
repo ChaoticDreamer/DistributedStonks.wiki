@@ -40,7 +40,7 @@ Now call the alias
 >>> say_hello('Lisa')
 Hello Lisa
 ```
-or you can import the function directly 
+Another option is to import the function directly by typing
 ```
 >>> from module_greetings import say_hello
 >>> say_hello('Betty')
