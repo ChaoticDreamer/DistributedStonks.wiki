@@ -6,7 +6,7 @@ Furthermore, the splitting of the program into smaller sub-programs improves cod
 # Writing a Python Software Module
 The Python Documentation has a very nice tutorial section titled [Modules](https://docs.python.org/3/tutorial/modules.html), which we refer to the reader for an in-depth view into writing a Python module. In this section, we summarise a bit of the information and present some examples.
 
-In Python, a module is a `.py` file containing Python definitions and statements that will get _imported_ into other modules or into the _main_ module (i.e. the program/script that runs at the top-level).  The name of the module (a string) is the value assigned to the global variable `__name__`.  Let's create a Python module right now. Open a text editor and add the following function
+In Python, a module is a `.py` file containing Python definitions and statements that will get _imported_ into other modules or into the _main_ module (i.e. the program/script that runs at the top-level).  The name of the module (a string) is the value assigned to the global variable `__name__`.  Let's create a Python module right now. Open a text editor and add the following function that accepts a string argument `name` and will called with return a greeting "Hello, {name}" 
 
 ```
 def say_hello(name):
@@ -17,3 +17,33 @@ Now save the file as `module_greetings.py`.  Then open a Python Interpreter (e.g
 ```
 >>> import module_greetings
 ```
+We now want to call the function `say_hello` in the module and provide it an string argument `"Carl"` in place of name.  If you type `say_hello("Carl")` you will get the error called `NameError` shown below
+
+```
+>>> say_hello("Carl")
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'say_hello' is not defined
+```
+This type of error is raised when an invalid variable or function name is called.  Perhaps, you're wondering we just defined `say_hello` in our module which we imported into this Python session. Why didn't the Python interpreter find it? The short answer is that it's because the interpreter does not import the functions inside the module.  The long answer is that as a result it did not find it in the global [namespace](https://betterprogramming.pub/namespacing-with-python-79574d125564) of the Python interpreter; the function lives in the Module global namespace. Therefore, way to call the functions or variables inside the module after importing it is to include the module name as a prefix followed by a `.` and then the name of the function, variable or class in the module. `module_name.name_of_function`. Using this syntax, we see now that we can call the function `say_hello`
+
+```
+>>> module_greetings.say_hello("Carl")
+Hello Carl
+``` 
+As stated in the Python documentation, if you find yourself using a function from a module repeatedly you can assign it a _local_ name or `alias` function like shown below
+```
+say_hello = module_greetings.say_hello
+```
+Now call the alias
+```
+>>> say_hello('Lisa')
+Hello Lisa
+```
+or you can import the function directly 
+```
+>>> from module_greetings import say_hello
+>>> say_hello('Betty')
+Hello Betty
+```
+However, as the Python program grows it may happen that different modules contain functions or other content with the same name. Best practice is to preserve the Module global namespace by using the syntax `module_name.function_name` to avoid naming conflicts. 
