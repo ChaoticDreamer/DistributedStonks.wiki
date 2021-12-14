@@ -28,7 +28,7 @@ For the first example of importing a python module, let's open a Python Interpre
 ```
 >>> import module_greetings
 ```
-We now want to call the function `say_hello` in the module and provide it an string argument `"Carl"` in place of name.  If you type `say_hello("Carl")` you will get the error called `NameError` shown below
+We now want to call the function `say_hello` in the module and provide it a string argument `"Carl"` in place of name.  If you type `say_hello("Carl")` you will get the error called `NameError` shown below
 
 ```
 >>> say_hello("Carl")
