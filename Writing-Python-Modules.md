@@ -51,3 +51,5 @@ Another option is to import the function directly by typing
 Hello Betty
 ```
 However, as the Python program grows it may happen that different modules contain functions or other content with the same name. Best practice is to preserve the Module global namespace by using the syntax `module_name.function_name` to avoid naming conflicts. 
+
+# Relative Imports
