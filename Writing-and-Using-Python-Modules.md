@@ -6,7 +6,7 @@ Furthermore, the splitting of the program into smaller sub-programs improves cod
 # Writing a Python Software Module
 The Python Documentation has a very nice tutorial section titled [Modules](https://docs.python.org/3/tutorial/modules.html), which we refer to the reader for an in-depth view into writing a Python module. In this section, we summarise a bit of the information and present some examples.
 
-In Python, a module is a `.py` file containing Python definitions and statements that will get _imported_ into other modules or into the _main_ module (i.e. the program/script that runs at the top-level).  The name of the module (a string) is the value assigned to the global variable `__name__`. Let's create a Python module right now. Open a text editor and add the following function that accepts a string argument `name`.  When it is called it will return a greeting "Hello, {name}" 
+In Python, a module is a `.py` file containing Python definitions and statements that will get _imported_ into other modules or into the _main_ module (i.e. the program/script that runs at the top-level).  The name of the module (a string) is the value assigned to the global variable `__name__`. Let's create a Python module right now. Open a text editor and add the following function `say_hello` that accepts a string argument `name`.  When it is called it will return a greeting "Hello, {name}" 
 
 ```
 def say_hello(name):
