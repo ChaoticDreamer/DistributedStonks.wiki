@@ -12,7 +12,11 @@ In Python, a module is a `.py` file containing Python definitions and statements
 def say_hello(name):
    print("Hello, {}".format(name))
 ```
-Now save the file as `module_greetings.py`.  Then open a Python Interpreter (e.g. python3.9 or ipython).  At the command prompt, import the module `module_greetings.py` by typing 
+Now save the file as `module_greetings.py`. 
+
+# Importing a Python Module
+
+Then open a Python Interpreter (e.g. python3.9 or ipython).  At the command prompt, import the module `module_greetings.py` by typing 
 
 ```
 >>> import module_greetings
