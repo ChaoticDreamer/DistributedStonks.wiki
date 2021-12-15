@@ -94,10 +94,11 @@ The Python interpreter will automatically make assignment `__name__ == main` and
 Welcome, Karen!
 ```
   
-Now we turn to the second module called `user_info.py`.  In this module, we will import `user_greetings.py`.  Following the import statement, we define a Class `UserInfo`, where we follow the Python [PEP8](https://www.python.org/dev/peps/pep-0008/#descriptive-naming-styles) Style Guide naming conventions for functions and Classes.  
+Now we turn to the second module called `user_info.py`. The purpose of this module is to collect information like first and last names and the desired username of the user of the program (assumed to be a first-time visitor). This is a friendly application. When the user enters his/her information to prompt, the program will send a polite personal message from `welcome_user()`. At the top of the module is the import statement `import user_greetings.py`.  Below that, we define an empty list `usernames` for storing usernames and a Class `UserInfo`, where we follow the Python [PEP8](https://www.python.org/dev/peps/pep-0008/#descriptive-naming-styles) Style Guide naming conventions for functions and Classes.  
 
 ```
 """  Module user_info.py """
+
 import user_greetings
 
 usernames = []
@@ -122,19 +123,22 @@ class UserInfo():
          print("You have provided an invalid entry.")
 
    def get_username(self):
-      module_greetings.welcome_user(self.first_name)
+      user_greetings.welcome_user(self.first_name)
       username = input("Please enter a username for your account: ")
       usernames.append(username)
-      print("Thank you, your username has been registered.")
+      print("Thank you, {}. Your username has been registered.".format(self.first_name))
 
 
 if __name__ == "__main__":
+   # class instantiation
    newuser = UserInfo()
 
-   #get user's full name
+   # ask user to enter full name
    newuser.get_fullname()
+
+   # ask user to enter username
    newuser.get_username()
 ```
-
+The class `UserInfo` consists of three methods: `__init__(), get_fullname(), and get_username()`.  The first method `__init__` is a [Python class constructor](https://www.askpython.com/python/oops/python-class-constructor-init-function). It accepts three arguments: `self`, `first_name`, and `last_name`).  The first argument `self` refers to the object being created in the instantiation. The remaining arguments `first_name` and `last_name` are by default set to `None`, and will later be updated when the user has entered his/her/their full name. 
 
 # Python Packages
