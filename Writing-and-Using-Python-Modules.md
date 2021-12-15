@@ -94,13 +94,10 @@ The Python interpreter will automatically make assignment `__name__ == main` and
 Welcome, Karen!
 ```
   
-
- called `user_info.py`, we will import the contents of a second module `module_greetings.py`.  The Class `UserInfo`, where we follow the Python [PEP8](https://www.python.org/dev/peps/pep-0008/#descriptive-naming-styles) Style Guide naming conventions for functions and Classes.  
-
+Now we turn to the second module called `user_info.py`.  In this module, we will import `user_greetings.py`.  Following the import statement, we define a Class `UserInfo`, where we follow the Python [PEP8](https://www.python.org/dev/peps/pep-0008/#descriptive-naming-styles) Style Guide naming conventions for functions and Classes.  
 
 ```
 """  Module user_info.py """
-
 import user_greetings
 
 usernames = []
@@ -128,8 +125,15 @@ class UserInfo():
       module_greetings.welcome_user(self.first_name)
       username = input("Please enter a username for your account: ")
       usernames.append(username)
-      print("Added username to list of usernames {}".format(usernames))
+      print("Thank you, your username has been registered.")
 
+
+if __name__ == "__main__":
+   newuser = UserInfo()
+
+   #get user's full name
+   newuser.get_fullname()
+   newuser.get_username()
 ```
 
 
