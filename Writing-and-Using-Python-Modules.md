@@ -137,6 +137,7 @@ At the bottom of the module, you see the `if __name__ == "__main__"` in order to
 
 Okay, in this section we saw how we can import a module into another module and use its contents like a function. In the next section, we will cover Python `Packages`, the bundling of a collection of modules.  
 
-# Python Packages
+# Creating a Python Package
 
+As stated above, a "Package" is a collection of one or modules.  Python Packages 
 
