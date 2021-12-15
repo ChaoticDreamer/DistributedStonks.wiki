@@ -101,10 +101,6 @@ Now we turn to the second module called `user_info.py`. The purpose of this modu
 
 import user_greetings
 
-"""  Module user_info.py """
-import user_greetings
-
-
 class UserInfo():
    # Used CapWords convention for naming class UserInfo
    def __init__(self,first_name=None,last_name=None):
