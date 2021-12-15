@@ -94,14 +94,16 @@ The Python interpreter will automatically make assignment `__name__ == main` and
 Welcome, Karen!
 ```
   
-Now we turn to the second module called `user_info.py`. The purpose of this module is to collect information like first and last names and the desired username of the user of the program (assumed to be a first-time visitor). This is a friendly application. When the user enters his/her information to prompt, the program will send a polite personal message from `welcome_user()`. At the top of the module is the import statement `import user_greetings.py`.  Below that, we define an empty list `usernames` for storing usernames and a Class `UserInfo`, where we follow the Python [PEP8](https://www.python.org/dev/peps/pep-0008/#descriptive-naming-styles) Style Guide naming conventions for functions and Classes.  
+Now we turn to the second module called `user_info.py`. The purpose of this module is to collect information like first and last names and the desired username of the user of the program (assumed to be a first-time visitor). This is a friendly application. When the user enters his/her information to prompt, the program will send a polite personal message from `welcome_user()`. At the top of the module is the import statement `import user_greetings.py`.  Below that, we define a Class `UserInfo`, where we follow the Python [PEP8](https://www.python.org/dev/peps/pep-0008/#descriptive-naming-styles) Style Guide naming conventions for functions and Classes.  
 
 ```
 """  Module user_info.py """
 
 import user_greetings
 
-usernames = []
+"""  Module user_info.py """
+import user_greetings
+
 
 class UserInfo():
    # Used CapWords convention for naming class UserInfo
@@ -117,16 +119,10 @@ class UserInfo():
          self.first_name = names[0]
          self.last_name = names[1]
    
-         print("You have entered {} and {} as your first and last name.".
-  	     format(self.first_name, self.last_name))
+         user_greetings.welcome_user(self.first_name)
+         
       else:
          print("You have provided an invalid entry.")
-
-   def get_username(self):
-      user_greetings.welcome_user(self.first_name)
-      username = input("Please enter a username for your account: ")
-      usernames.append(username)
-      print("Thank you, {}. Your username has been registered.".format(self.first_name))
 
 
 if __name__ == "__main__":
@@ -136,9 +132,15 @@ if __name__ == "__main__":
    # ask user to enter full name
    newuser.get_fullname()
 
-   # ask user to enter username
-   newuser.get_username()
 ```
-The class `UserInfo` consists of three methods: `__init__(), get_fullname(), and get_username()`.  The first method `__init__` is a [Python class constructor](https://www.askpython.com/python/oops/python-class-constructor-init-function). It accepts three arguments: `self`, `first_name`, and `last_name`).  The first argument `self` refers to the object being created in the instantiation. The remaining arguments `first_name` and `last_name` are by default set to `None`; they will later be updated when the user has entered his/her/their full name.  The second method `get_fullname()` has a single argument `self` which again refers to the object, and binds the object instance to this method. Inside the second method the user is prompted with the [input](https://www.geeksforgeeks.org/taking-input-in-python/) function to enter their first and last names. This string is assigned to the variable `fullname`. Assuming a space separation between first and last names, the `split()` method is used to partition the string and storing the result in the list `names`. There is a conditional to evaluate the size of the `names` (i.e. whether it contains two items: names[0] and names[1] for first and last names).  If true, then assign these values to Class attributes `self.first_name` and `self.last_name`.  Then return the message: `"You have entered {self.first_name} and {self.last_name} as your first and last name".  If not true, then return the message `"You have provided an invalid entry."`
+There is quite a bit to unpack here. The class `UserInfo` consists of two methods: `__init__() and get_fullname().  The first method `__init__` is a [Python class constructor](https://www.askpython.com/python/oops/python-class-constructor-init-function). It accepts three arguments: `self`, `first_name`, and `last_name`).  The first argument `self` refers to the object being created in the instantiation. The remaining arguments `first_name` and `last_name` are by default set to `None`; they will later be updated when the user has entered his/her/their full name.  
+
+The second method `get_fullname()` has a single argument `self` which again refers to the object, and binds the object instance to this method. Inside the second method the user is prompted with the [input](https://www.geeksforgeeks.org/taking-input-in-python/) function to enter their first and last names. This string is assigned to the variable `fullname`. Assuming a space separation between first and last names, the `split()` method is used to partition the string and store the result in the list `names`. There is a conditional to evaluate the size of the `names` (i.e. whether it contains two items: names[0] and names[1] for first and last names).  If true, then assign these values to Class attributes `self.first_name` and `self.last_name`.  Then call the `welcome_user()` method from the module `user_greetings` by referencing the name of the module first `user_greetings.welcome_user(self.first_name)` providing the `self.first_name` as an argument. This should return the `Welcome, {self.first_name}!` message. If not true, then return the message `"You have provided an invalid entry."`
+
+At the bottom of the module, you see the `if __name__ == "__main__"` in order to run the `user_info.py` module as a program.  There are two commands for the class instantiation and to prompt the user for the full name.
+
+Okay, in this section we saw how we can import a module into another module and use its contents like a function.  The modules were located in the same directory, so the Python interpreter knew the location of the module to be imported. In the next section, we will cover Python `Packages`, the bundling of a collection of modules.  
 
 # Python Packages
+
+
