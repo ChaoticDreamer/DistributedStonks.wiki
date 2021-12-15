@@ -85,12 +85,12 @@ As explained in [stack overflow](https://stackoverflow.com/questions/419163/what
 So, you can treat the module as though it were the main program and run it with the command
 
 ```
-python user_greetings.py
+>>> python user_greetings.py
 ```
 The Python interpreter will automatically make assignment `__name__ == main` and will execute the following function call `welcome_user("Karen")`
 
 ```
-> python3.9 user_greetings.py
+>>> python user_greetings.py
 Welcome, Karen!
 ```
   
