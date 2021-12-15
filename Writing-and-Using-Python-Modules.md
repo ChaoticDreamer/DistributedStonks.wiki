@@ -61,13 +61,47 @@ However, as the Python program grows it may happen that different modules contai
 
 # Relative Imports
 
-In the previous section, we saw how to import a module in an interactive Python session.  As mentioned earlier, a module, itself, can import other modules.  When importing other modules it is customary (but not necessary) to list all import statements at the beginning of a module.   We will illustrate this in the next example where we will write a little program to collect user information. We will the main program `main.py`. The first module called `user_info.py` will contain a function `get_fullname` and a Class `UserInfo`, where we follow the Python [PEP8](https://www.python.org/dev/peps/pep-0008/#descriptive-naming-styles) Style Guide naming conventions for functions and Classes.  
+In the previous section, we saw how to import a module in an interactive Python session.  As mentioned earlier, a module, itself, can import other modules.  When importing other modules it is customary (although not necessary) to list all import statements at the beginning of a module.   We will illustrate this in the next example, where we will write two modules where one imports the contents of another.  We will also demonstrate how to run a module independently. The first module named `user_greetings.py` we have the function
+
+```
+def welcome_user(name):
+	print("Welcome, {}!".format(name))
+```
+
+that accepts a `str` argument `name` and returns the message `Welcome, {name}`. So if `name="Karen"' the return message would be: `Welcome, Karen`.  You can test this module directly by adding additional line to call the function `welcome_user("Name")`.  A better and safer approach is to add the conditional `if __name__ == "__main__":` somewhere at the bottom of your module and call the function like shown below: 
+
+```
+""" Module user_greetings.py """
+
+def welcome_user(name):
+	print("Welcome, {}!".format(name))
+
+if __name__ == "__main__":
+	welcome_user("Karen")
+
+```
+As explained in [stack overflow](https://stackoverflow.com/questions/419163/what-does-if-name-main-do), the conditional at the bottom prevents the script being run unintentionally.  It also provides a way to do some quick checks of program; although the proper way to test a module is to write a separate module for performing tests (a topic to be covered soon!). 
+
+So, you can treat the module as though it were the main program and run it with the command
+
+```
+python user_greetings.py
+```
+The Python interpreter will automatically make assignment `__name__ == main` and will execute the following function call `welcome_user("Karen")`
+
+```
+> python3.9 user_greetings.py
+Welcome, Karen!
+```
+  
+
+ called `user_info.py`, we will import the contents of a second module `module_greetings.py`.  The Class `UserInfo`, where we follow the Python [PEP8](https://www.python.org/dev/peps/pep-0008/#descriptive-naming-styles) Style Guide naming conventions for functions and Classes.  
 
 
 ```
 """  Module user_info.py """
 
-import module_greetings
+import user_greetings
 
 usernames = []
 
