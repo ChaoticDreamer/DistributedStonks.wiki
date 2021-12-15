@@ -15,7 +15,7 @@ def say_hello(name):
 Now save the file as `module_greetings.py`. And voilà, there is your python module.  Perhaps, you're wondering "_Isn't this just a Python program though? As in, can't I just run it like it was a python script by just typing_ `python module_greetings.py` _?_". Actually, you can like below
 
 ```
-tutorial_python_modules % python3.9 module_greetings.py
+tutorial_python_modules % python module_greetings.py
 ```
 But, it won't print anything to screen because the function `say_hello` hasn't been called anywhere in the module. 
 
@@ -23,7 +23,7 @@ You can add more content to a python module such as variables (e.g. strings, lis
 
 # Importing a Python Module
 
-For the first example of importing a python module, let's open a Python Interpreter (e.g. python, pythonX.x or ipython) to run an interactive Python session.  At the command prompt, import the module `module_greetings.py` by typing 
+For the first example of importing a python module, let's open a Python Interpreter (e.g. python or ipython) to run an interactive Python session.  At the command prompt, import the module `module_greetings.py` by typing 
 
 ```
 >>> import module_greetings
