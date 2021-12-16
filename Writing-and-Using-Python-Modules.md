@@ -15,7 +15,7 @@ def say_hello(name):
 Now save the file as `module_greetings.py`. And voilà, there is your python module.  Perhaps, you're wondering "_Isn't this just a Python program though? As in, can't I just run it like it was a python script by just typing_ `python module_greetings.py` _?_". Actually, you can like below
 
 ```
-tutorial_python_modules % python module_greetings.py
+>>> python module_greetings.py
 ```
 But, it won't print anything to screen because the function `say_hello` hasn't been called anywhere in the module. 
 
@@ -68,7 +68,7 @@ def welcome_user(name):
 	print("Welcome, {}!".format(name))
 ```
 
-that accepts a `str` argument `name` and returns the message `Welcome, {name}`. So if `name="Karen"' the return message would be: `Welcome, Karen`.  You can test this module directly by adding additional line to call the function `welcome_user("Name")`.  A better and safer approach is to add the conditional `if __name__ == "__main__":` somewhere at the bottom of your module and call the function like shown below: 
+that accepts a `str` argument `name` and returns the message `Welcome, {name}`. So if `name="Karen"` the return message would be: `Welcome, Karen`.  You can test this module directly by adding an additional line to call the function, e.g. `welcome_user("Karen")`.  A better and safer approach is to add the conditional `if __name__ == "__main__":` somewhere at the bottom of your module and call the function like shown below: 
 
 ```
 """ Module user_greetings.py """
@@ -87,14 +87,14 @@ So, you can treat the module as though it were the main program and run it with 
 ```
 >>> python user_greetings.py
 ```
-The Python interpreter will automatically make assignment `__name__ == main` and will execute the following function call `welcome_user("Karen")`
+The Python interpreter will automatically make the assignment `__name__ == main` and will execute the following function call `welcome_user("Karen")`
 
 ```
 >>> python user_greetings.py
 Welcome, Karen!
 ```
   
-Now we turn to the second module called `user_info.py`. The purpose of this module is to collect information like first and last names and the desired username of the user of the program (assumed to be a first-time visitor). This is a friendly application. When the user enters his/her information to prompt, the program will send a polite personal message from `welcome_user()`. At the top of the module is the import statement `import user_greetings.py`.  Below that, we define a Class `UserInfo`, where we follow the Python [PEP8](https://www.python.org/dev/peps/pep-0008/#descriptive-naming-styles) Style Guide naming conventions for functions and Classes.  
+Now we turn to the second module called `user_info.py`. The purpose of this module is to collect information like first and last names. This is a friendly application. When the user enters his/her/their information to prompt the program will send a polite personal message from `welcome_user()`. At the top of the module is the import statement `import user_greetings.py`.  Below that, we define a Class `UserInfo`, where we follow the Python [PEP8](https://www.python.org/dev/peps/pep-0008/#descriptive-naming-styles) Style Guide naming conventions for functions and Classes.  
 
 ```
 """  Module user_info.py """
@@ -131,13 +131,14 @@ if __name__ == "__main__":
 ```
 There is quite a bit to unpack here. The class `UserInfo` consists of two methods: `__init__()` and `get_fullname()`.  The first method `__init__` is a [Python class constructor](https://www.askpython.com/python/oops/python-class-constructor-init-function). It accepts three arguments: `self`, `first_name`, and `last_name`.  The first argument `self` refers to the object being created in the instantiation. The remaining arguments `first_name` and `last_name` are by default set to `None`; they will later be updated when the user has entered his/her/their full name.  
 
-The second method `get_fullname()` has a single argument `self` which again refers to the object, and binds the object instance to this method. Inside the second method the user is prompted with the [input](https://www.geeksforgeeks.org/taking-input-in-python/) function to enter their first and last names. This string is assigned to the variable `fullname`. Assuming a space separation between first and last names, the `split()` method is used to partition the string and store the result in the list `names`. There is a conditional to evaluate the size of the `names` (i.e. whether it contains two items: `names[0]` and `names[1]` for first and last names).  If true, then assign these values to Class attributes `self.first_name` and `self.last_name`.  Then call the `welcome_user()` method from the module `user_greetings` by referencing the name of the module first `user_greetings.welcome_user(self.first_name)` providing the `self.first_name` as an argument. This should return the `Welcome, {self.first_name}!` message. If not true, then return the message `"You have provided an invalid entry."`
+The second method `get_fullname()` has a single argument `self` which again refers to the object, and binds the object instance to this method. Inside the second method the user is prompted with the [input](https://www.geeksforgeeks.org/taking-input-in-python/) function to enter their first and last names. This string is assigned to the variable `fullname`. Assuming a space separation between first and last names, the `split()` method is used to partition the string and store the result in the list `names`. There is a conditional to evaluate the size of the `names` (i.e. whether it contains two items: `names[0]` and `names[1]` for first and last names, respectively).  If true, then assign these values to the Class attributes `self.first_name` and `self.last_name`.  Then call the `welcome_user()` method from the module `user_greetings` by referencing the name of the module first `user_greetings.welcome_user(self.first_name)` providing the `self.first_name` as an argument. This should return the `Welcome, {self.first_name}!` message. If not true, then return the message `"You have provided an invalid entry."`
 
 At the bottom of the module, you see the `if __name__ == "__main__"` in order to run the `user_info.py` module as a program.  There are two commands for the class instantiation and to prompt the user for the full name.
 
-Okay, in this section we saw how we can import a module into another module and use its contents like a function. In the next section, we will cover Python `Packages`, the bundling of a collection of modules.  
+Okay, in this section we saw how to import a module into another module and use its contents e.g. a function. In the next section, we will present how to bundle a collection of modules into a Python `Package` and import them into a module.
 
 # Creating a Python Package
 
-As stated above, a "Package" is a collection of one or modules.  Python Packages 
+As stated previously, a "Package" is a collection of modules.  Each module in the collection may be related in some way, but perform different types of task.  A generic example is a software application that accepts as input different types of data, performs various operations on the data, and interacts with the end-user in various ways.  We have three different parts: data format for input and output (io), data operations, and user interfacing.  These could constitute three types of packages. For the data io, there could be a set of modules for converting different data formats (e.g. an image file could be .png, .jpeg, .gif, etc.).  For the data operations, there could be a set of modules for doing some analysis or transformations of the data (e.g. image recognition, filtering, adding various effects).  For the user interface package, there could be modules for user interaction via different devices (e.g. computer, phone, tablet, etc.).   A package can also be built from a collection of sub-packages.  For example, in the user interface package. There could be a package for devices, a package for the page layout, a package for sound, a package for handling errors, etc. As you can see it can get complex. Packaging up modules is a handy way to keep the project organised.  A developer working on modules in one package can work and test his/her/their implementation independently from the rest of the other software components.
+
 
