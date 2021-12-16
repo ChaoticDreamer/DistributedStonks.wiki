@@ -139,6 +139,56 @@ Okay, in this section we saw how to import a module into another module and use 
 
 # Creating a Python Package
 
-As stated previously, a "Package" is a collection of modules.  Each module in the collection may be related in some way, but perform different types of task.  A generic example is a software application that accepts as input different types of data, performs various operations on the data, and interacts with the end-user in various ways.  We have three different parts: data format for input and output (io), data operations, and user interfacing.  These could constitute three types of packages. For the data io, there could be a set of modules for converting different data formats (e.g. an image file could be .png, .jpeg, .gif, etc.).  For the data operations, there could be a set of modules for doing some analysis or transformations of the data (e.g. image recognition, filtering, adding various effects).  For the user interface package, there could be modules for user interaction via different devices (e.g. computer, phone, tablet, etc.).   A package can also be built from a collection of sub-packages.  For example, in the user interface package. There could be a package for devices, a package for the page layout, a package for sound, a package for handling errors, etc. As you can see it can get complex. Packaging up modules is a handy way to keep the project organised.  A developer working on modules in one package can work and test his/her/their implementation independently from the rest of the other software components.
+As stated previously, a "Package" is a collection of modules.  In practice, it is just a directory containing a set of modules as illustrated below: 
+
+```
+a_package
+├── module_a.py
+├── module_b.py
+└── module_c.py
+
+```
+A package can contain modules as well as a sub-package or sub-packages of modules.
+
+```
+a_package
+├── module_a.py
+├── module_b.py
+├── module_c.py
+└── a_subpackage
+    ├── module_d.py
+    ├── module_e.py
+    └── module_f.py
+
+```
+Each module in the package are related in some way, but each performs a different task.  When creating a Python package from which a module(s) are to be imported it is essential that the package contains `__init__.py` file. 
+
+```
+python_package
+├── __init__.py
+├── module_a.py
+├── module_b.py
+├── module_c.py
+└── python_subpackage
+    ├── __init__.py
+    ├── module_a.py
+    ├── module_b.py
+    └── module_c.py
+```
+
+This file can be empty or can contain some code.  The reason is that the presence of the `__init__.py` file is a signal to the Python interpreter that this directory is a package.  As explained in [Section 6.4 ](https://docs.python.org/3/tutorial/modules.html) of the Python documentation, when running a program that imports a module Python searches the `sys.path`
+
+ w way a package contains  would be organised in the following way:
+
+```
+python_package
+├── __init__.py
+├── module_a.py
+├── module_b.py
+├── module_c.py
+
+```
+
+A generic example is a software application that accepts as input different types of data, performs various operations on the data, and interacts with the end-user in various ways.  We have three different parts: data format for input and output (io), data operations, and user interfacing.  These could constitute three types of packages. For the data io, there could be a set of modules for converting different data formats (e.g. an image file could be .png, .jpeg, .gif, etc.).  For the data operations, there could be a set of modules for doing some analysis or transformations of the data (e.g. image recognition, filtering, adding various effects).  For the user interface package, there could be modules for user interaction via different devices (e.g. computer, phone, tablet, etc.).   A package can also be built from a collection of sub-packages.  For example, in the user interface package. There could be a package for devices, a package for the page layout, a package for sound, a package for handling errors, etc. As you can see it can get complex. Packaging up modules is a handy way to keep the project organised.  A developer working on modules in one package can work and test his/her/their implementation independently from the rest of the other software components.
 
 
