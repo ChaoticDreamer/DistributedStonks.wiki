@@ -176,7 +176,16 @@ python_package
     └── module_c.py
 ```
 
-This file can be empty or can contain some code.  The reason is that the presence of the `__init__.py` file is a signal to the Python interpreter that this directory is a package.  As explained in [Section 6.4 ](https://docs.python.org/3/tutorial/modules.html) of the Python documentation, when running a program that imports a module Python searches the `sys.path`
+This file can be empty or can contain some code.  The reason is that the presence of the `__init__.py` file is a signal to the Python interpreter that this directory is a package.  As explained in [Section 6.4 ](https://docs.python.org/3/tutorial/modules.html) of the Python documentation, when running a program that imports a module Python first searches the directory of the built-in modules (i.e. modules provided along with your Python installation). If not found there, the Python interpreter then searches the directories in the [sys.path](https://www.geeksforgeeks.org/sys-path-in-python/), a built-in variable of the [sys](https://docs.python.org/3/library/sys.html) module that lists all of the directories the Python interpreter will search. You can open up a Python session and do the following two commands of `import sys` and get a print out of the directories in `sys.path`.
+
+```
+>>> import sys
+>>> sys.path
+['', '/usr/local/Cellar/python@3.9/3.9.1_6/Frameworks/Python.framework/Versions/3.9/lib/python39.zip', '/usr/local/Cellar/python@3.9/3.9.1_6/Frameworks/Python.framework/Versions/3.9/lib/python3.9', '/usr/local/Cellar/python@3.9/3.9.1_6/Frameworks/Python.framework/Versions/3.9/lib/python3.9/lib-dynload', '/usr/local/lib/python3.9/site-packages', '/usr/local/Cellar/protobuf/3.14.0/libexec/lib/python3.9/site-packages']
+```
+The first item `''` in the list refers to the current directory (i.e. the current directory where the Python session was initiated or where the script was launched). It is possible to modify `sys.path` before importing a module, but the convenient solution is just to add `__init__.py` in each package.
+
+
 
  w way a package contains  would be organised in the following way:
 
