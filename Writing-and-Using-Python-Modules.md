@@ -197,7 +197,7 @@ import package_name.subpackage_name.module_name
 Here's another way to import a module in a sub-package  
 
 ```
-from package_name.subpackage import module_name
+from package_name.subpackage_name import module_name
 ```
 In the latter case the keyword `from` tells the Python interpreter to import a specific package or module _from_ the name of the package or sub-package directory.  Note: this also applies to specific imports of a variable, function or class.
 
