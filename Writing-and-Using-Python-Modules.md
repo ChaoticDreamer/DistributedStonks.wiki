@@ -78,7 +78,6 @@ def welcome_user(name):
 
 if __name__ == "__main__":
 	welcome_user("Karen")
-
 ```
 As explained in [stack overflow](https://stackoverflow.com/questions/419163/what-does-if-name-main-do), the conditional at the bottom prevents the script being run unintentionally.  It also provides a way to do some quick checks of program; although the proper way to test a module is to write a separate module for performing tests (a topic to be covered soon!). 
 
@@ -127,7 +126,6 @@ if __name__ == "__main__":
 
    # ask user to enter full name
    newuser.get_fullname()
-
 ```
 There is quite a bit to unpack here. The class `UserInfo` consists of two methods: `__init__()` and `get_fullname()`.  The first method `__init__` is a [Python class constructor](https://www.askpython.com/python/oops/python-class-constructor-init-function). It accepts three arguments: `self`, `first_name`, and `last_name`.  The first argument `self` refers to the object being created in the instantiation. The remaining arguments `first_name` and `last_name` are by default set to `None`; they will later be updated when the user has entered his/her/their full name.  
 
@@ -146,7 +144,6 @@ a_package
 ├── module_a.py
 ├── module_b.py
 └── module_c.py
-
 ```
 A package can contain modules as well as a sub-package or sub-packages of modules.
 
@@ -159,7 +156,6 @@ a_package
     ├── module_d.py
     ├── module_e.py
     └── module_f.py
-
 ```
 Each module in the package are related in some way, but each performs a different task.  When creating a Python package from which a module(s) are to be imported it is essential that the package contains `__init__.py` file. 
 
@@ -171,9 +167,9 @@ python_package
 ├── module_c.py
 └── python_subpackage
     ├── __init__.py
-    ├── module_a.py
-    ├── module_b.py
-    └── module_c.py
+    ├── module_d.py
+    ├── module_e.py
+    └── module_f.py
 ```
 
 This file can be empty or can contain some code.  The reason is that the presence of the `__init__.py` file is a signal to the Python interpreter that this directory is a package.  As explained in [Section 6.4 ](https://docs.python.org/3/tutorial/modules.html) of the Python documentation, when running a program that imports a module Python first searches the directory of the built-in modules (i.e. modules provided along with your Python installation). If not found there, the Python interpreter then searches the directories in the [sys.path](https://www.geeksforgeeks.org/sys-path-in-python/), a built-in variable of the [sys](https://docs.python.org/3/library/sys.html) module that lists all of the directories the Python interpreter will search. You can open up a Python session and do the following two commands of `import sys` and get a print out of the directories in `sys.path`.
@@ -183,21 +179,61 @@ This file can be empty or can contain some code.  The reason is that the presenc
 >>> sys.path
 ['', '/usr/local/Cellar/python@3.9/3.9.1_6/Frameworks/Python.framework/Versions/3.9/lib/python39.zip', '/usr/local/Cellar/python@3.9/3.9.1_6/Frameworks/Python.framework/Versions/3.9/lib/python3.9', '/usr/local/Cellar/python@3.9/3.9.1_6/Frameworks/Python.framework/Versions/3.9/lib/python3.9/lib-dynload', '/usr/local/lib/python3.9/site-packages', '/usr/local/Cellar/protobuf/3.14.0/libexec/lib/python3.9/site-packages']
 ```
-The first item `''` in the list refers to the current directory (i.e. the current directory where the Python session was initiated or where the script was launched). It is possible to modify `sys.path` before importing a module, but the convenient solution is just to add `__init__.py` in each package.
+The first item `''` in the list refers to the current directory (i.e. the current directory where the Python session was initiated or where the script was launched). It is possible to modify `sys.path` by adding more paths to other modules, but the convenient solution is just to add `__init__.py` in each package.
 
+## Using a Python Package
 
-
- w way a package contains  would be organised in the following way:
+To import a module from a Python package, one has to use dotted notation like in the following example:
 
 ```
-python_package
+import package_name.module_name
+```  
+
+Importing a module from a sub-package requires the dot prefix of `package -> sub package -> module` like below
+
+```
+import package_name.subpackage_name.module_name
+```
+Here's another way to import a module in a sub-package  
+
+```
+from package_name.subpackage import module_name
+```
+In the latter case the keyword `from` tells the Python interpreter to import a specific package or module _from_ the name of the package or sub-package directory.  Note: this also applies to specific imports of a variable, function or class.
+
+One could use either option for importing, but how the contents of the module are called will differ according to the option. Say there is a function in the module that is to be used. See below for two examples of how this function would be called: 
+
+```
+import package_name.subpackage_name.module_name
+
+package_name.subpackage_name.module_name.function()
+```
+and
+```
+from package_name.subpackage_name import module_name
+
+module_name.function()
+```
+Both ways are equivalent just that in the first case leads to a long name. Again this avoids name collisions, but aliases could be used as illustrated earlier.
+
+## Executing a Python Package
+Now we are going to demonstrate how to execute a Python package as well as run sub-package modules for testing.  There will be imports between sub-package modules.
+
+```
+space_oddity
 ├── __init__.py
-├── module_a.py
-├── module_b.py
-├── module_c.py
-
+├── space_oddity_app.py
+├── astronaut
+│   └── majortom.py
+├── groundcontrol
+│   ├── __init__.py
+│   └── groundctrl.py
+└── spaceship
+    ├── __init__.py
+    ├── engine.py
+    ├── ignition.py
+    └── spaceship.py
 ```
 
-A generic example is a software application that accepts as input different types of data, performs various operations on the data, and interacts with the end-user in various ways.  We have three different parts: data format for input and output (io), data operations, and user interfacing.  These could constitute three types of packages. For the data io, there could be a set of modules for converting different data formats (e.g. an image file could be .png, .jpeg, .gif, etc.).  For the data operations, there could be a set of modules for doing some analysis or transformations of the data (e.g. image recognition, filtering, adding various effects).  For the user interface package, there could be modules for user interaction via different devices (e.g. computer, phone, tablet, etc.).   A package can also be built from a collection of sub-packages.  For example, in the user interface package. There could be a package for devices, a package for the page layout, a package for sound, a package for handling errors, etc. As you can see it can get complex. Packaging up modules is a handy way to keep the project organised.  A developer working on modules in one package can work and test his/her/their implementation independently from the rest of the other software components.
 
 
