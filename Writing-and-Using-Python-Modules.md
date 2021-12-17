@@ -239,7 +239,7 @@ Consider the case 1 where `module_a` in `python_subpackage1` imports from its mo
 from . import module_b
 from ..python_subpackage1 import module_b
 ```
-The `.` tells the Python interpreter to import the module located in the same directory. The `..` tells the Python interpreter to import module up one-level in the `python_subpackage1` directory.
+The `.` tells the Python interpreter to import the module located in the same directory. The `..` tells the Python interpreter to import the module located up one-level in the `python_subpackage1` directory.
 
 ## Executing a Python Package
 Now we are going to demonstrate how to execute a Python package as well as run sub-package modules for testing.  One very important point to know is that where you run the code or module matters especially if one of the subpackage modules does a so-called _relative import_ from another subpackage module.  You will  If you launch the Python interpreter `python module` while inside the subpackage directory containing the module, the Python interpreter will not know that the module is part of a package.
