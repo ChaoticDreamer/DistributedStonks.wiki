@@ -36,7 +36,7 @@ Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
 NameError: name 'say_hello' is not defined
 ```
-This type of error is raised when an invalid variable or function name is called.  Perhaps, you're wondering, "_we just defined `say_hello` in our module which we imported into this Python session. Why didn't the Python interpreter find it?_" The short answer is that it's because the interpreter did not import the function inside the module with the `import module_greetings` command.  The long answer is that as a result it did not find it in the global [namespace](https://betterprogramming.pub/namespacing-with-python-79574d125564) of the Python interpreter; the function lives in the Module global namespace. Therefore, to call the functions or variables inside the module after _importing it_ one must include the `<module-name>` as a prefix followed by a `.` and then `<function-name>` or `<variable-name>` or `<class-name>` (e.g. `<module-name>.<function-name>`). Using this syntax, we see now that we can call the function `say_hello`
+This type of error is raised when an invalid variable or function name is called.  Perhaps, you're wondering, "_we just defined `say_hello` in our module which we imported into this Python session. Why didn't the Python interpreter find it?_" The short answer is that it's because the interpreter did not import the function inside the module with the `import module_greetings` command.  The long answer is that as a result it did not find it in the global [namespace](https://betterprogramming.pub/namespacing-with-python-79574d125564) of the Python interpreter; the function lives in the Module global namespace. Therefore, to call the functions or variables inside the module after _importing it_, one must include the `<module-name>` as a prefix followed by a `.` and then `<function-name>` or `<variable-name>` or `<class-name>` (e.g. `<module-name>.<function-name>`). Using this syntax, we see now that we can call the function `say_hello`
 
 ```python
 >>> module_greetings.say_hello("Carl")
@@ -66,7 +66,7 @@ However, as the Python program grows it may happen that different modules contai
 
 # Importing a Module into another Module
 
-In the previous section, we saw how to import a module in an interactive Python session.  As mentioned earlier, a module, itself, can import other modules.  When importing other modules it is customary (although not necessary) to list all import statements at the beginning of a module.   We will illustrate this in the next example, where we will write two modules where one imports the contents of another.  We will also demonstrate how to run a module independently. The first module named `user_greetings.py` we have the function
+In the previous section, we saw how to import a module in an interactive Python session.  As mentioned earlier, a module, itself, can import other modules.  When importing other modules it is customary (although not necessary) to list all import statements at the beginning of a module.   We will illustrate this in the next example, where we will write two modules and one imports the contents of another.  We will also demonstrate how to run a module independently. The first module named `user_greetings.py` has the function
 
 ```python
 """ Module user_greetings.py """
@@ -75,7 +75,7 @@ def welcome_user(name):
 	print("Welcome, {}!".format(name))
 ```
 
-that accepts a `str` argument `name` and returns the message `Welcome, {name}!`. So if `name="Karen"` the return message would be: `Welcome, Karen!`.  You can test this module directly by adding an additional line to call the function, e.g. `welcome_user("Karen")`.  A better and safer approach is to add the conditional `if __name__ == "__main__":` somewhere at the bottom of your module and call the function like shown below: 
+that accepts a `str` argument `name` and returns the message `Welcome, {name}!`. So if `name="Karen"` the return message would be: `Welcome, Karen!`.  You can test this module directly by adding an additional line to call the function, e.g. `welcome_user("Karen")`.  A better and safer approach is to add the conditional `if __name__ == "__main__":` somewhere at the bottom of your module. Then call the function like shown below: 
 
 ```python
 """ Module user_greetings.py """
@@ -100,7 +100,9 @@ The Python interpreter will automatically make the assignment `__name__ == main`
 Welcome, Karen!
 ```
   
-Now we turn to the second module called `user_info.py`. The purpose of this module is to collect information like first and last names. This is a friendly application. When the user enters his/her/their information to the prompt, the program will send a polite personal message from `welcome_user()`. At the top of the module is the import statement `import user_greetings.py`.  Below that, we define a Class `UserInfo`, where we follow the Python [PEP8](https://www.python.org/dev/peps/pep-0008/#descriptive-naming-styles) Style Guide naming conventions for functions and Classes.  
+Now we turn to the second module called `user_info.py`. The purpose of this module is to collect information like first name and last name. This is a friendly application. When the user enters his/her/their information to the prompt, the program will send a polite personal message with the function `welcome_user()`. 
+
+At the top of the module is the import statement `import user_greetings.py`.  Following a few lines down, we define a Class `UserInfo`, where we follow the Python [PEP8](https://www.python.org/dev/peps/pep-0008/#descriptive-naming-styles) Style Guide naming conventions for functions and Classes.  
 
 ```python
 """  Module user_info.py """
@@ -126,7 +128,6 @@ class UserInfo():
       else:
          print("You have provided an invalid entry.")
 
-
 if __name__ == "__main__":
    # class instantiation
    newuser = UserInfo()
@@ -134,11 +135,15 @@ if __name__ == "__main__":
    # ask user to enter full name
    newuser.get_fullname()
 ```
-There is quite a bit to unpack here. The class `UserInfo` consists of two methods: `__init__()` and `get_fullname()`.  The first method `__init__` is a [Python class constructor](https://www.askpython.com/python/oops/python-class-constructor-init-function). It accepts three arguments: `self`, `first_name`, and `last_name`.  The first argument `self` refers to the object being created in the instantiation. The remaining arguments `first_name` and `last_name` are by default set to `None`; they will later be updated when the user has entered his/her/their full name.  
+There is quite a bit to unpack here. The class `UserInfo` consists of two methods: `__init__()` and `get_fullname()`.  
+
+The first method `__init__` is a [Python class constructor](https://www.askpython.com/python/oops/python-class-constructor-init-function). It accepts three arguments: `self`, `first_name`, and `last_name`.  The first argument `self` refers to the object being created in the instantiation. The remaining arguments `first_name` and `last_name` are by default set to `None`; they will later be updated when the user has entered his/her/their full name.  
 
 The second method `get_fullname()` has a single argument `self` which again refers to the object, and binds the object instance to this method. Inside the second method the user is prompted with the [input](https://www.geeksforgeeks.org/taking-input-in-python/) function to enter their first and last names. This string is assigned to the variable `fullname`. Assuming a space separation between first and last names, the `split()` method is used to partition the string and store the result in the list `names`. There is a conditional to evaluate the size of the `names` (i.e. whether it contains two items: `names[0]` and `names[1]` for first and last names, respectively).  If true, then assign these values to the Class attributes `self.first_name` and `self.last_name`.  Then call the `welcome_user()` method from the module `user_greetings` by referencing the name of the module first `user_greetings.welcome_user(self.first_name)` providing the `self.first_name` as an argument. This should return the `Welcome, {self.first_name}!` message. If not true, then return the message `"You have provided an invalid entry."`
 
 At the bottom of the module, you see the `if __name__ == "__main__"` in order to run the `user_info.py` module as a program.  There are two commands for the class instantiation and to prompt the user for the full name.
+
+The `user_info.py` script can be executed with the command: `python user_info.py`.
 
 Okay, in this section we saw how to import a module into another module and use its contents e.g. a function. In the next section, we will present how to bundle a collection of modules into a Python `Package` and import them into a module.
 
@@ -179,7 +184,7 @@ python_package
     └── module_f.py
 ```
 
-This file can be empty or can contain some code.  The reason is that the presence of the `__init__.py` file is a signal to the Python interpreter that this directory is a package.  As explained in [Section 6.4 ](https://docs.python.org/3/tutorial/modules.html) of the Python documentation, when running a program that imports a module Python first searches the directory of the built-in modules (i.e. modules provided along with your Python installation). If not found there, the Python interpreter then searches the directories in the [sys.path](https://www.geeksforgeeks.org/sys-path-in-python/), a built-in variable of the [sys](https://docs.python.org/3/library/sys.html) module that lists all of the directories the Python interpreter will search. You can open up a Python session and do the following two commands of `import sys` and get a print out of the directories in `sys.path`.
+This file can be empty or can contain some code.  The reason is that the presence of the `__init__.py` file is a signal to the Python interpreter that this directory is a package.  This is explained in [Section 6.4 ](https://docs.python.org/3/tutorial/modules.html) of the Python documentation. When running a program that imports a module, Python first searches the directory of the built-in modules (i.e. modules provided along with your Python installation). If not found there, the Python interpreter then searches the directories in the [sys.path](https://www.geeksforgeeks.org/sys-path-in-python/), a built-in variable of the [sys](https://docs.python.org/3/library/sys.html) module that lists all of the directories the Python interpreter will search. You can open up a Python session and do the following two commands of `import sys` and get a print out of the directories in `sys.path`.
 
 ```python
 >>> import sys
