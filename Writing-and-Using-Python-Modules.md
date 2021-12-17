@@ -399,4 +399,4 @@ Alright, so that's the gist of creating, importing and executing Python modules 
 
 Lastly, we want to emphasise there is more to modular programming in Python than covered in this tutorial.  For example, there are other methods to inform the Python interpreter of the location modules in the Python directory by updating the `sys.path` or creating a `setup.py` script.  Also, we did not cover packaging a Python project (explained in the [here](https://packaging.python.org/en/latest/tutorials/packaging-projects/) in the Python documentation). These are tutorials for another day.:) 
 
-With these concepts under our belt, we're ready to start working on the Distributed Stonks app!
+Nevertheless, the concepts presented here are enough to start working on the Distributed Stonks app!
