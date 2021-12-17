@@ -367,11 +367,7 @@ def _ask_about_shirts():
 
 def _instruct_exit_capsule():
    print("Now it's time to leave the capsule if you dare.")
-```
-</p>
-</details>
 
-```python
 def main_ground_ctrl():
    _prepare_takeoff()
    _instruct_proteinpills_helmet()
@@ -383,15 +379,22 @@ def main_ground_ctrl():
    _inform_grade()
    _ask_about_shirts()
    _instruct_exit_capsule()
-  
+```
+</p>
+</details>
 
+```python
 if __name__ == "__main__":
    main_ground_ctrl()
 
 ```
-Finally, as you can see there is a function `main_ground_ctrl()` that calls a bunch of internal functions inside `groundctrl.py`, which we hide for the sake of simplicity (but you can click the drop down to view). To execute the `groundctrl.py` module, similarly to above you use the command
+Finally, as you can see when the module is ran as a script (.i.e.`if __name__=="__main__"`) there is a function `main_ground_ctrl()` that calls a bunch of internal functions, which we hide for the sake of simplicity (but you can click the drop down to view). To execute the `groundctrl.py` module, similarly to above you use the command
 
 ```python
 python -m space_oddity.groundcontrol.groundctrl
 ```
 Do you see the pattern? it is `python -m <package-name>.<subpackage-name>.<module-name>`. That's essentially the way to execute individual modules in your Python package. It's very useful for testing.
+
+Alright, so that's the gist of creating, importing and executing Python modules and packages.  It will take some practice to get accustomed to the proper syntax.  As you can see in the last example, we wrote a program inspired by lyrics of David Bowie's _Space Oddity_. It was a fun practice, and if you want to get extra practice pick your favourite song and try building a Python package it.  
+
+Lastly, we want to emphasise that there is more to modular programming in Python than covered in this tutorial.  For example, there are other methods to inform the Python interpreter of the location modules in the Python directory.  Also, we did not cover packaging a Python project (explained [Python docs](https://packaging.python.org/en/latest/tutorials/packaging-projects/)). It's a tutorial for another day.:) 
