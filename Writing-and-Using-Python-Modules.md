@@ -100,7 +100,7 @@ The Python interpreter will automatically make the assignment `__name__ == main`
 Welcome, Karen!
 ```
   
-Now we turn to the second module called `user_info.py`. The purpose of this module is to collect information like first and last names. This is a friendly application. When the user enters his/her/their information to prompt the program will send a polite personal message from `welcome_user()`. At the top of the module is the import statement `import user_greetings.py`.  Below that, we define a Class `UserInfo`, where we follow the Python [PEP8](https://www.python.org/dev/peps/pep-0008/#descriptive-naming-styles) Style Guide naming conventions for functions and Classes.  
+Now we turn to the second module called `user_info.py`. The purpose of this module is to collect information like first and last names. This is a friendly application. When the user enters his/her/their information to the prompt, the program will send a polite personal message from `welcome_user()`. At the top of the module is the import statement `import user_greetings.py`.  Below that, we define a Class `UserInfo`, where we follow the Python [PEP8](https://www.python.org/dev/peps/pep-0008/#descriptive-naming-styles) Style Guide naming conventions for functions and Classes.  
 
 ```python
 """  Module user_info.py """
