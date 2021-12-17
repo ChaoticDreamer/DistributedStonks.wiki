@@ -250,7 +250,7 @@ To avoid this error do either an _absolute import_ (discussed above) or the _rel
 ## Executing a Python Package
 Now we are going to demonstrate how to execute a Python package as well as run sub-package modules for testing.  One very important point to know is that where you run the code or module matters especially if one of the subpackage modules does a relative import.  If you launch the Python interpreter `python module` while inside the subpackage directory containing the module, the Python interpreter will not know that the module is part of a package.
 
-We are going to break this all down with a demo.  In this example, we have a Python package called `space_oddity`. At the top-level, there is a module `.py` file called `space_oddity_main.py`, which is the main module. This package also contains three sub-package modules `astronaut`, `groundcontrol`, `spaceship`. Each contains their own modules. The tree structure is shown below:
+We are going to break this all down with a demo.  In this example, we have a Python package called `space_oddity`. At the top-level, there is a file called `space_oddity_main.py`, which is the main module. This package also contains three sub-package modules `astronaut`, `groundcontrol`, `spaceship`. Each contains their own modules. The tree structure is shown below:
 
 ```
 space_oddity
@@ -284,9 +284,9 @@ if __name__ == "__main__":
    main()
 ```
 Inside the `main` function, two functions are called `groundctrl.main_ground_ctrl()` and `majortom.main_majortom()`.  
-To run `space_oddity_main.py` module, first you need to be outside of the package.  use the following command with `-m` flag
+To run `space_oddity_main.py` module, you need to be outside of the package directory and use the following command with `-m` flag for <module-name>. As explained in [(Python doc)](https://docs.python.org/3/using/cmdline.html#cmdoption-m), this flag tells the Python interpreter to search `sys.path` for the module and to run it like the main program.
 
 ```
-python -m space_oddity.space_oddity_main.py
+python -m space_oddity.space_oddity_main
 ```
 
