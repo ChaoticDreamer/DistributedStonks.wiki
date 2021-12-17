@@ -257,7 +257,7 @@ To avoid this error do either an _absolute import_ (discussed above) or the _rel
 ## Executing a Python Package
 Now we are going to demonstrate how to execute a Python package as well as run sub-package modules for testing.  One very important point to know is that where you run the code or module matters especially if one of the subpackage modules does a relative import.  If you launch the Python interpreter `python module` while inside the subpackage directory containing the module, the Python interpreter will not know that the module is part of a package.
 
-We are going to break this all down with a demo. But, note we will not present all the lines of the code in this example.  Let's say we are developing a Python package called `space_oddity`. At the top-level, there is a file called `space_oddity_main.py`, which is the main module. This package also contains three sub-package modules `astronaut`, `groundcontrol`, `spaceship`. Each contains their own modules. The tree structure is shown below:
+We are going to break this all down with an illustration. But, note we will not present all the Python modules written in this example.  Alright, so let's say we are developing a Python package called `space_oddity`. At the top-level, there is a file called `space_oddity_main.py`, which is the main module. This package also contains three sub-package modules `astronaut`, `groundcontrol`, `spaceship`. Each contains their own modules. The Python package structure is shown below:
 
 ```
 space_oddity
@@ -276,7 +276,8 @@ space_oddity
     └── tincan.py
 ```
 
-Let's start from the top-level with `space_oddity_main.py`.  As shown below, it imports two modules `groundctrl` and `majortom` from two sub packages: `groundcontrol` and `astronaut`, respectively.   
+Let's start from the top-level with `space_oddity_main.py`.  As shown below, it imports two modules `groundctrl` and `majortom` from the two sub packages: `groundcontrol` and `astronaut`, respectively.   
+
 ```python
 """ main space_oddity_main.py """
 
@@ -290,7 +291,7 @@ def main():
 if __name__ == "__main__":
    main()
 ```
-Inside the `main` function, two functions are called `groundctrl.main_ground_ctrl()` and `majortom.main_majortom()`.  
+Inside the `main` function, two functions: `groundctrl.main_ground_ctrl()` and `majortom.main_majortom()` are called.  
 To run `space_oddity_main.py` module, you need to be outside of the package directory and use the following command
 
 ```python
@@ -388,14 +389,14 @@ if __name__ == "__main__":
    main_ground_ctrl()
 
 ```
-Finally, as you can see when the module is ran as a script (.i.e.`if __name__=="__main__"`) there is a function `main_ground_ctrl()` that calls a bunch of internal functions, which we hide for the sake of simplicity (but you can click the drop down to view). To execute the `groundctrl.py` module, similarly to above you use the command
+Finally, as you can see when the module is ran as a script (i.e.`if __name__=="__main__"`) there is a function `main_ground_ctrl()` that calls a bunch of internal functions (hidden for the sake of simplicity, but you can click to view). To execute the `groundctrl.py` module, similarly to above you use the command
 
 ```python
 python -m space_oddity.groundcontrol.groundctrl
 ```
 Do you see the pattern? it is `python -m <package-name>.<subpackage-name>.<module-name>`. That's essentially the way to execute individual modules in your Python package. It's very useful for testing.
 
-Alright, so that's the gist of creating, importing and executing Python modules and packages.  It will take some practice to get accustomed to the proper syntax.  As you can see in the last example, we wrote a program inspired by lyrics of David Bowie's _Space Oddity_. It was fun practice.  If you want to get extra practice in modular programming in Python and can't come up with any applications, pick your favourite song and try creating a Python package from it.  
+Alright, so that's the gist of creating, importing and executing Python modules and packages.  It will take some practice to get accustomed to the Python syntax.  In case you're wondering the last example was inspired by the lyrics of David Bowie's _Space Oddity_. It was fun practice.  If you want to get extra practice in modular programming in Python and can't come up with any applications, pick your favourite song and try creating a Python package from it.  
 
 Lastly, we want to emphasise there is more to modular programming in Python than covered in this tutorial.  For example, there are other methods to inform the Python interpreter of the location modules in the Python directory by updating the `sys.path` or creating a `setup.py` script.  Also, we did not cover packaging a Python project (explained in the [here](https://packaging.python.org/en/latest/tutorials/packaging-projects/) in the Python documentation). These are tutorials for another day.:) 
 
