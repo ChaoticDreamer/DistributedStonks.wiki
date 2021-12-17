@@ -8,13 +8,13 @@ The Python Documentation has a very nice tutorial section titled [Modules](https
 
 In Python, a module is a `.py` file containing Python definitions and statements that will get _imported_ into other modules or into the _main_ module (i.e. the program/script that runs at the top-level).  The name of the module (a string) is the value assigned to the global variable `__name__`. Let's create a Python module right now. Open a text editor and add the following function `say_hello` that accepts a string argument `name`.  When it is called it will return a greeting "Hello, {name}" 
 
-```
+```python
 def say_hello(name):
    print("Hello, {}".format(name))
 ```
 Now save the file as `module_greetings.py`. And voilà, there is your python module.  Perhaps, you're wondering "_Isn't this just a Python program though? As in, can't I just run it like it was a python script by just typing_ `python module_greetings.py` _?_". Actually, you can like below
 
-```
+```python
 >>> python module_greetings.py
 ```
 But, it won't print anything to screen because the function `say_hello` hasn't been called anywhere in the module. 
@@ -25,12 +25,12 @@ You can add more content to a python module such as variables (e.g. strings, lis
 
 For the first example of importing a python module, let's open a Python Interpreter (e.g. python or ipython) to run an interactive Python session.  At the command prompt, import the module `module_greetings.py` by typing 
 
-```
+```python
 >>> import module_greetings
 ```
 We now want to call the function `say_hello` in the module and provide it a string argument `"Carl"` in place of name.  If you type `say_hello("Carl")` you will get the error called `NameError` shown below
 
-```
+```python
 >>> say_hello("Carl")
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
@@ -38,32 +38,37 @@ NameError: name 'say_hello' is not defined
 ```
 This type of error is raised when an invalid variable or function name is called.  Perhaps, you're wondering, "_we just defined `say_hello` in our module which we imported into this Python session. Why didn't the Python interpreter find it?_" The short answer is that it's because the interpreter did not import the function inside the module with the `import module_greetings` command.  The long answer is that as a result it did not find it in the global [namespace](https://betterprogramming.pub/namespacing-with-python-79574d125564) of the Python interpreter; the function lives in the Module global namespace. Therefore, to call the functions or variables inside the module after _importing it_ one must include the module name as a prefix followed by a `.` and then the name of the function, variable or class (e.g. `module_name.name_of_function`). Using this syntax, we see now that we can call the function `say_hello`
 
-```
+```python
 >>> module_greetings.say_hello("Carl")
 Hello Carl
 ``` 
 As stated in the Python documentation, if you find yourself using a function from a module repeatedly you can assign it a _local_ name or `alias` function like shown below
-```
+
+```python
 >>> say_hello = module_greetings.say_hello
 ```
+
 Now call the alias
-```
+
+```python
 >>> say_hello("Lisa")
 Hello Lisa
 ```
 Another option is to import the function directly by typing
-```
+
+```python
 >>> from module_greetings import say_hello
 >>> say_hello("Betty")
 Hello Betty
 ```
+
 However, as the Python program grows it may happen that different modules contain functions or other content with the same name. Best practice is to preserve the Module global namespace by using the syntax `module_name.function_name` to avoid naming conflicts. 
 
 # Importing a Module into another Module
 
 In the previous section, we saw how to import a module in an interactive Python session.  As mentioned earlier, a module, itself, can import other modules.  When importing other modules it is customary (although not necessary) to list all import statements at the beginning of a module.   We will illustrate this in the next example, where we will write two modules where one imports the contents of another.  We will also demonstrate how to run a module independently. The first module named `user_greetings.py` we have the function
 
-```
+```python
 """ Module user_greetings.py """
 
 def welcome_user(name):
@@ -72,7 +77,7 @@ def welcome_user(name):
 
 that accepts a `str` argument `name` and returns the message `Welcome, {name}!`. So if `name="Karen"` the return message would be: `Welcome, Karen!`.  You can test this module directly by adding an additional line to call the function, e.g. `welcome_user("Karen")`.  A better and safer approach is to add the conditional `if __name__ == "__main__":` somewhere at the bottom of your module and call the function like shown below: 
 
-```
+```python
 """ Module user_greetings.py """
 
 def welcome_user(name):
@@ -85,19 +90,19 @@ As explained in [stack overflow](https://stackoverflow.com/questions/419163/what
 
 So, you can treat the module as though it were the main program and run it with the command
 
-```
+```python
 >>> python user_greetings.py
 ```
 The Python interpreter will automatically make the assignment `__name__ == main` and will execute the following function call `welcome_user("Karen")`
 
-```
+```python
 >>> python user_greetings.py
 Welcome, Karen!
 ```
   
 Now we turn to the second module called `user_info.py`. The purpose of this module is to collect information like first and last names. This is a friendly application. When the user enters his/her/their information to prompt the program will send a polite personal message from `welcome_user()`. At the top of the module is the import statement `import user_greetings.py`.  Below that, we define a Class `UserInfo`, where we follow the Python [PEP8](https://www.python.org/dev/peps/pep-0008/#descriptive-naming-styles) Style Guide naming conventions for functions and Classes.  
 
-```
+```python
 """  Module user_info.py """
 
 import user_greetings
@@ -176,7 +181,7 @@ python_package
 
 This file can be empty or can contain some code.  The reason is that the presence of the `__init__.py` file is a signal to the Python interpreter that this directory is a package.  As explained in [Section 6.4 ](https://docs.python.org/3/tutorial/modules.html) of the Python documentation, when running a program that imports a module Python first searches the directory of the built-in modules (i.e. modules provided along with your Python installation). If not found there, the Python interpreter then searches the directories in the [sys.path](https://www.geeksforgeeks.org/sys-path-in-python/), a built-in variable of the [sys](https://docs.python.org/3/library/sys.html) module that lists all of the directories the Python interpreter will search. You can open up a Python session and do the following two commands of `import sys` and get a print out of the directories in `sys.path`.
 
-```
+```python
 >>> import sys
 >>> sys.path
 ['', '/usr/local/Cellar/python@3.9/3.9.1_6/Frameworks/Python.framework/Versions/3.9/lib/python39.zip', '/usr/local/Cellar/python@3.9/3.9.1_6/Frameworks/Python.framework/Versions/3.9/lib/python3.9', '/usr/local/Cellar/python@3.9/3.9.1_6/Frameworks/Python.framework/Versions/3.9/lib/python3.9/lib-dynload', '/usr/local/lib/python3.9/site-packages', '/usr/local/Cellar/protobuf/3.14.0/libexec/lib/python3.9/site-packages']
@@ -187,35 +192,37 @@ The first item `''` in the list refers to the current directory (i.e. the curren
 
 To import a module from a Python package, one has to use dotted notation like in the following example:
 
-```
+```python
 import package_name.module_name
 ```  
 
 Importing a module from a sub-package requires the dot prefix of `package.sub-package.module` like shown below
 
-```
+```python
 import package_name.subpackage_name.module_name
 ```
 Here's another way to import a module in a sub-package  
 
-```
+```python
 from package_name.subpackage_name import module_name
 ```
 In the latter case, the keyword `from` tells the Python interpreter to import a specific package or module _from_ the name of the package or sub-package directory.  Note: this also applies to specific imports of a variable, function or class.
 
 One could use either option for importing, but how the contents of the module are called will differ according to the option. Say there is a function in the module that is to be used. See below for two examples of how this function would be called: 
 
-```
+```python
 import package_name.subpackage_name.module_name
 
 package_name.subpackage_name.module_name.function()
 ```
 and
-```
+
+```python
 from package_name.subpackage_name import module_name
 
 module_name.function()
 ```
+
 Both ways are equivalent just that in the first case leads to a long name. These types of imports are called _absolute imports_. You can read more about them [here](https://towardsdatascience.com/how-to-fix-modulenotfounderror-and-importerror-248ce5b69b1c).  Again this avoids name collisions, but aliases could be used as illustrated earlier.
 
 Before moving onto the next section on executing a Python package, there are two ways to import modules between sub packages. Let's say you were developing a Python package with the structure below.
@@ -237,7 +244,7 @@ python_package
 ```
 Consider the case where `module_a` in `python_subpackage1` imports from its module sibling `module_b` also `python_subpackage1`.  There are two ways to do the import
 
-```
+```python
 from . import module_b
 from ..python_subpackage1 import module_b
 ```
@@ -270,7 +277,7 @@ space_oddity
 ```
 
 Let's start from the top-level with `space_oddity_main.py`.  As shown below, it imports two modules `groundctrl` and `majortom` from two sub packages: `groundcontrol` and `astronaut`, respectively.   
-```
+```python
 """ main space_oddity_main.py """
 
 from space_oddity.groundcontrol import groundctrl
@@ -286,7 +293,7 @@ if __name__ == "__main__":
 Inside the `main` function, two functions are called `groundctrl.main_ground_ctrl()` and `majortom.main_majortom()`.  
 To run `space_oddity_main.py` module, you need to be outside of the package directory and use the following command
 
-```
+```python
 python -m space_oddity.space_oddity_main
 ```
 As explained in the [Python doc](https://docs.python.org/3/using/cmdline.html#cmdoption-m), this flag tells the Python interpreter to search `sys.path` for the module and to run it like the main program. The `<module-name>=package_name.module_name` (without `.py`).
@@ -294,20 +301,82 @@ As explained in the [Python doc](https://docs.python.org/3/using/cmdline.html#cm
 Let's say in building this package we want to test relative imports between two different sub packages: `spaceship` and `groundcontrol`.
 In the `spaceship` subpackage, the module `tincan.py` contains a class `SpaceShip`.  As shown below in module `groundctrl.py`, we use the syntax for relative imports (i.e. `from ..<package-name> import <module-name>`) to import the module `tincan` and then create an object `so_spaceship` by class instantiation.
 
-```
+```python
 """ module groundctrl.py """
 
 from ..spaceship import tincan
 
 so_spaceship = tincan.SpaceShip()
 
-#... <skipping lines of code>
+```python
+""" module groundctrl.py """
 
+from ..spaceship import tincan
+
+so_spaceship = tincan.SpaceShip()
+```
+<details><summary>Click to view code block</summary>
+<p>
+
+```python
+def _prepare_takeoff():
+   msg = _contact_major_tom()
+   print(msg)
+   print(msg)
+
+def _contact_major_tom():
+   return("Ground Control to Major Tom.")
+
+def _instruct_proteinpills_helmet():
+   print("Take your protein pills and put your helmet on.")
+
+def _commence_countdown():
+  
+   for i in range(10,0,-1):
+      if i==10:
+         msg = str(i) + ' '
+         msg += _contact_major_tom()
+         print("%s" % msg)
+      elif i==6:
+         so_spaceship.turn_engine_on()
+
+         if so_spaceship.spaceship_engine.engine_on:
+            print("{} Commencing countdown. Engines on.".format(i))
+
+      elif i==2:      
+         so_spaceship.check_ignition()
+         
+         if so_spaceship.spaceship_ignition.ignition_check:
+            print(i)
+            print("Check ignition")
+      elif i==1:
+            print("{} and May God's love be with you.".format(i))
+            _announce_liftoff()
+            so_spaceship.do_liftoff()
+      else:
+         print(i)
+
+def _announce_liftoff():
+      print("Liftoff")
+
+def _inform_grade():
+   print("You've really made the grade.")
+
+def _ask_about_shirts():
+   print("And the papers want to know whose shirts you wear.")
+
+def _instruct_exit_capsule():
+   print("Now it's time to leave the capsule if you dare.")
+```
+</p>
+</details>
+
+```python
 def main_ground_ctrl():
    _prepare_takeoff()
    _instruct_proteinpills_helmet()
    _contact_major_tom()
-   _commence_countdown() # <- methods (functions) assoc. with so_spaceship are called here
+   _commence_countdown()
    msg = "This is" + ' '
    msg += _contact_major_tom()
    print(msg)
@@ -315,12 +384,14 @@ def main_ground_ctrl():
    _ask_about_shirts()
    _instruct_exit_capsule()
   
+
 if __name__ == "__main__":
    main_ground_ctrl()
-```
-Finally, as you can see there is a function `main_ground_ctrl()` that calls a bunch of internal functions inside `groundctrl.py`, which we omit for the sake of simplicity (we hope). To execute the `groundctrl.py` module, similarly to above you use the command
 
 ```
+Finally, as you can see there is a function `main_ground_ctrl()` that calls a bunch of internal functions inside `groundctrl.py`, which we hide for the sake of simplicity (but you can click the drop down to view). To execute the `groundctrl.py` module, similarly to above you use the command
+
+```python
 python -m space_oddity.groundcontrol.groundctrl
 ```
 Do you see the pattern? it is `python -m <package-name>.<subpackage-name>.<module-name>`. That's essentially the way to execute individual modules in your Python package. It's very useful for testing.
