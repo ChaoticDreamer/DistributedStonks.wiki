@@ -290,3 +290,20 @@ To run `space_oddity_main.py` module, you need to be outside of the package dire
 python -m space_oddity.space_oddity_main
 ```
 As explained in the [Python doc](https://docs.python.org/3/using/cmdline.html#cmdoption-m), this flag tells the Python interpreter to search `sys.path` for the module and to run it like the main program. The `<module-name>=package_name.module_name` (without `.py`).
+
+Let's say in building this package we want to test relative imports between two different sub packages: `spaceship` and `groundcontrol`.
+In the `spaceship` subpackage, the module `tincan.py` contains a class `SpaceShip`.  As shown below in module `groundctrl.py`, we use the syntax for relative imports (i.e. `from ..<package-name> import <module-name>`) to import the module `tincan` and then create an object `so_spaceship` by class instantiation.
+
+```
+""" module groundctrl.py """
+
+from ..spaceship import tincan
+
+so_spaceship = tincan.SpaceShip()
+```
+
+To execute the `groundctrl.py` module, similarly to above you use the command
+
+```
+python -m space_oddity.groundcontrol.groundctrl
+```
