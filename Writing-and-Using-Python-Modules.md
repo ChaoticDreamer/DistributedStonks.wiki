@@ -189,7 +189,7 @@ To import a module from a Python package, one has to use dotted notation like in
 import package_name.module_name
 ```  
 
-Importing a module from a sub-package requires the dot prefix of `package -> sub package -> module` like below
+Importing a module from a sub-package requires the dot prefix of `package.sub-package.module` like shown below
 
 ```
 import package_name.subpackage_name.module_name
@@ -199,7 +199,7 @@ Here's another way to import a module in a sub-package
 ```
 from package_name.subpackage_name import module_name
 ```
-In the latter case the keyword `from` tells the Python interpreter to import a specific package or module _from_ the name of the package or sub-package directory.  Note: this also applies to specific imports of a variable, function or class.
+In the latter case, the keyword `from` tells the Python interpreter to import a specific package or module _from_ the name of the package or sub-package directory.  Note: this also applies to specific imports of a variable, function or class.
 
 One could use either option for importing, but how the contents of the module are called will differ according to the option. Say there is a function in the module that is to be used. See below for two examples of how this function would be called: 
 
@@ -216,8 +216,36 @@ module_name.function()
 ```
 Both ways are equivalent just that in the first case leads to a long name. Again this avoids name collisions, but aliases could be used as illustrated earlier.
 
+Before moving onto the next section on executing a Python package, there is one other way to import modules between sub packages. Let's say you were developing a Python package with the structure below.
+
+```
+python_package
+├── __init__.py
+├── package_api.py
+└── python_subpackage1
+    ├── __init__.py
+    ├── module_a.py
+    ├── module_b.py
+    └── module_c.py
+└── python_subpackage2
+    ├── __init__.py
+    ├── module_d.py
+    ├── module_e.py
+    └── module_f.py
+```
+Consider the case 1 where `module_a` in `python_subpackage1` imports from its module sibling `module_b` also `python_subpackage1`.  There are two ways to do the import
+
+```
+from . import module_b
+from ..python_subpackage1 import module_b
+```
+The `.` tells the Python interpreter to import the module located in the same directory. The `..` tells the Python interpreter to import module up one-level in the `python_subpackage1` directory.
+
 ## Executing a Python Package
-Now we are going to demonstrate how to execute a Python package as well as run sub-package modules for testing.  There will be imports between sub-package modules.
+Now we are going to demonstrate how to execute a Python package as well as run sub-package modules for testing.  One very important point to know is that where you run the code or module matters especially if one of the subpackage modules does a so-called _relative import_ from another subpackage module.  You will  If you launch the Python interpreter `python module` while inside the subpackage directory containing the module, the Python interpreter will not know that the module is part of a package.
+
+
+In this example, we have a Python package called `space_oddity`. At the top-level, there is a main `.py` file called `space_oddity_main.py`.  This package contains three sub-package modules `astronaut`, `groundcontrol`, `spaceship`. Each contains their own modules. The tree structure is shown below:
 
 ```
 space_oddity
@@ -233,8 +261,7 @@ space_oddity
     ├── __init__.py
     ├── engine.py
     ├── ignition.py
-    └── spaceship.py
+    └── tincan.py
 ```
-
 
 
