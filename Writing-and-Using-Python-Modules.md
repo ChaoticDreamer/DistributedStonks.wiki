@@ -313,13 +313,6 @@ In the `spaceship` subpackage, the module `tincan.py` contains a class `SpaceShi
 from ..spaceship import tincan
 
 so_spaceship = tincan.SpaceShip()
-
-```python
-""" module groundctrl.py """
-
-from ..spaceship import tincan
-
-so_spaceship = tincan.SpaceShip()
 ```
 <details><summary>Click to view code block</summary>
 <p>
