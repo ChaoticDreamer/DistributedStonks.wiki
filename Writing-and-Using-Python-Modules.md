@@ -42,7 +42,7 @@ This type of error is raised when an invalid variable or function name is called
 >>> module_greetings.say_hello("Carl")
 Hello Carl
 ``` 
-As stated in the Python documentation, if you find yourself using a function from a module repeatedly you can assign it a _local_ name or `alias` function like shown below
+As stated in the Python documentation, if you find yourself using a function from a module repeatedly you can assign it a _local_ name or an _alias_ like shown below
 
 ```python
 >>> say_hello = module_greetings.say_hello
