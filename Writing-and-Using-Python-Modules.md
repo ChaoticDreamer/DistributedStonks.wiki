@@ -284,9 +284,9 @@ if __name__ == "__main__":
    main()
 ```
 Inside the `main` function, two functions are called `groundctrl.main_ground_ctrl()` and `majortom.main_majortom()`.  
-To run `space_oddity_main.py` module, you need to be outside of the package directory and use the following command with `-m` flag for <module-name>. As explained in [(Python doc)](https://docs.python.org/3/using/cmdline.html#cmdoption-m), this flag tells the Python interpreter to search `sys.path` for the module and to run it like the main program.
+To run `space_oddity_main.py` module, you need to be outside of the package directory and use the following command
 
 ```
 python -m space_oddity.space_oddity_main
 ```
-
+As explained in [(Python doc)](https://docs.python.org/3/using/cmdline.html#cmdoption-m), this flag tells the Python interpreter to search `sys.path` for the module and to run it like the main program. The `<module-name>=package_name.module_name` (without `.py`).
