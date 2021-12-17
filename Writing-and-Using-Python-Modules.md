@@ -59,16 +59,18 @@ Hello Betty
 ```
 However, as the Python program grows it may happen that different modules contain functions or other content with the same name. Best practice is to preserve the Module global namespace by using the syntax `module_name.function_name` to avoid naming conflicts. 
 
-# Relative Imports
+# Importing a Module into another Module
 
 In the previous section, we saw how to import a module in an interactive Python session.  As mentioned earlier, a module, itself, can import other modules.  When importing other modules it is customary (although not necessary) to list all import statements at the beginning of a module.   We will illustrate this in the next example, where we will write two modules where one imports the contents of another.  We will also demonstrate how to run a module independently. The first module named `user_greetings.py` we have the function
 
 ```
+""" Module user_greetings.py """
+
 def welcome_user(name):
 	print("Welcome, {}!".format(name))
 ```
 
-that accepts a `str` argument `name` and returns the message `Welcome, {name}`. So if `name="Karen"` the return message would be: `Welcome, Karen`.  You can test this module directly by adding an additional line to call the function, e.g. `welcome_user("Karen")`.  A better and safer approach is to add the conditional `if __name__ == "__main__":` somewhere at the bottom of your module and call the function like shown below: 
+that accepts a `str` argument `name` and returns the message `Welcome, {name}!`. So if `name="Karen"` the return message would be: `Welcome, Karen!`.  You can test this module directly by adding an additional line to call the function, e.g. `welcome_user("Karen")`.  A better and safer approach is to add the conditional `if __name__ == "__main__":` somewhere at the bottom of your module and call the function like shown below: 
 
 ```
 """ Module user_greetings.py """
@@ -79,7 +81,7 @@ def welcome_user(name):
 if __name__ == "__main__":
 	welcome_user("Karen")
 ```
-As explained in [stack overflow](https://stackoverflow.com/questions/419163/what-does-if-name-main-do), the conditional at the bottom prevents the script being run unintentionally.  It also provides a way to do some quick checks of program; although the proper way to test a module is to write a separate module for performing tests (a topic to be covered soon!). 
+As explained in [stack overflow](https://stackoverflow.com/questions/419163/what-does-if-name-main-do), the conditional at the bottom prevents the script being run unintentionally.  It also provides a way to do some quick checks of program; although the proper way to test a module is to write a separate `tests` module for performing tests (a topic to be covered soon!). 
 
 So, you can treat the module as though it were the main program and run it with the command
 
@@ -214,9 +216,9 @@ from package_name.subpackage_name import module_name
 
 module_name.function()
 ```
-Both ways are equivalent just that in the first case leads to a long name. Again this avoids name collisions, but aliases could be used as illustrated earlier.
+Both ways are equivalent just that in the first case leads to a long name. These types of imports are called _absolute imports_. You can read more about them [here](https://towardsdatascience.com/how-to-fix-modulenotfounderror-and-importerror-248ce5b69b1c).  Again this avoids name collisions, but aliases could be used as illustrated earlier.
 
-Before moving onto the next section on executing a Python package, there is one other way to import modules between sub packages. Let's say you were developing a Python package with the structure below.
+Before moving onto the next section on executing a Python package, there are two ways to import modules between sub packages. Let's say you were developing a Python package with the structure below.
 
 ```
 python_package
@@ -239,18 +241,21 @@ Consider the case 1 where `module_a` in `python_subpackage1` imports from its mo
 from . import module_b
 from ..python_subpackage1 import module_b
 ```
-The `.` tells the Python interpreter to import the module located in the same directory. The `..` tells the Python interpreter to import the module located up one-level in the `python_subpackage1` directory.
+These types of imports are called _relative imports_.  The `.` tells the Python interpreter to import the module located in the same directory. The `..` tells the Python interpreter to import the module located up one-level in the `python_subpackage1` directory.
+
+Perhaps, you're wondering "_why can't I use the import statement directly like you explained earlier?_". Doing a direct import results in the following error `ModuleNotFoundError: No module named 'module_b'`.
+
+To avoid this error do either an _absolute import_ (discussed above) or the _relative import_.  
 
 ## Executing a Python Package
-Now we are going to demonstrate how to execute a Python package as well as run sub-package modules for testing.  One very important point to know is that where you run the code or module matters especially if one of the subpackage modules does a so-called _relative import_ from another subpackage module.  You will  If you launch the Python interpreter `python module` while inside the subpackage directory containing the module, the Python interpreter will not know that the module is part of a package.
+Now we are going to demonstrate how to execute a Python package as well as run sub-package modules for testing.  One very important point to know is that where you run the code or module matters especially if one of the subpackage modules does a relative import.  If you launch the Python interpreter `python module` while inside the subpackage directory containing the module, the Python interpreter will not know that the module is part of a package.
 
-
-In this example, we have a Python package called `space_oddity`. At the top-level, there is a main `.py` file called `space_oddity_main.py`.  This package contains three sub-package modules `astronaut`, `groundcontrol`, `spaceship`. Each contains their own modules. The tree structure is shown below:
+We are going to break this all down with a demo.  In this example, we have a Python package called `space_oddity`. At the top-level, there is a main `.py` file called `space_oddity_main.py`.  This package contains three sub-package modules `astronaut`, `groundcontrol`, `spaceship`. Each contains their own modules. The tree structure is shown below:
 
 ```
 space_oddity
 ├── __init__.py
-├── space_oddity_app.py
+├── space_oddity_main.py
 ├── astronaut
 │   ├── __init__.py
 │   └── majortom.py
