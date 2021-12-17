@@ -184,7 +184,7 @@ python_package
     └── module_f.py
 ```
 
-This file can be empty or can contain some code.  The reason is that the presence of the `__init__.py` file is a signal to the Python interpreter that this directory is a package.  This is explained in [Section 6.4 ](https://docs.python.org/3/tutorial/modules.html) of the Python documentation. When running a program that imports a module, Python first searches the directory of the built-in modules (i.e. modules provided along with your Python installation). If not found there, the Python interpreter then searches the directories in the [sys.path](https://www.geeksforgeeks.org/sys-path-in-python/), a built-in variable of the [sys](https://docs.python.org/3/library/sys.html) module that lists all of the directories the Python interpreter will search. You can open up a Python session and do the following two commands of `import sys` and get a print out of the directories in `sys.path`.
+This file can be empty or can contain some code.  The reason is that the presence of the `__init__.py` file is a signal to the Python interpreter that this directory is a package.  This is explained in [Section 6.4 ](https://docs.python.org/3/tutorial/modules.html) of the Python documentation. When running a program that imports a module, Python first searches the directory of the built-in modules (i.e. modules provided along with your Python installation). If not found there, the Python interpreter then searches the directories in the [sys.path](https://www.geeksforgeeks.org/sys-path-in-python/), a built-in variable of the [sys](https://docs.python.org/3/library/sys.html) module that lists all of the directories the Python interpreter will search. You can open up a Python session and enter `import sys` and get a print out of the directories enter `sys.path`.
 
 ```python
 >>> import sys
@@ -230,7 +230,7 @@ module_name.function()
 
 Both ways are equivalent just that in the first case leads to a long name. These types of imports are called _absolute imports_. You can read more about them [here](https://towardsdatascience.com/how-to-fix-modulenotfounderror-and-importerror-248ce5b69b1c).  Again this avoids name collisions, but aliases could be used as illustrated earlier.
 
-Before moving onto the next section on executing a Python package, there are two ways to import modules between sub packages. Let's say you were developing a Python package with the structure below.
+Before moving onto the next section on executing a Python package, I want to mention two ways to import modules between sub packages. Let's say you were developing a Python package with the structure below.
 
 ```
 python_package
@@ -247,7 +247,7 @@ python_package
     ├── module_e.py
     └── module_f.py
 ```
-Consider the case where `module_a` in `python_subpackage1` imports from its module sibling `module_b` also `python_subpackage1`.  There are two ways to do the import
+Consider the case where `module_a` in `python_subpackage1` imports `module_b` also in `python_subpackage1`.  Below are two ways to do the import
 
 ```python
 from . import module_b
