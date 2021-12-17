@@ -300,10 +300,27 @@ In the `spaceship` subpackage, the module `tincan.py` contains a class `SpaceShi
 from ..spaceship import tincan
 
 so_spaceship = tincan.SpaceShip()
-```
 
-To execute the `groundctrl.py` module, similarly to above you use the command
+#... <skipping lines of code>
+
+def main_ground_ctrl():
+   _prepare_takeoff()
+   _instruct_proteinpills_helmet()
+   _contact_major_tom()
+   _commence_countdown() # <- methods (functions) assoc. with so_spaceship are called here
+   msg = "This is" + ' '
+   msg += _contact_major_tom()
+   print(msg)
+   _inform_grade()
+   _ask_about_shirts()
+   _instruct_exit_capsule()
+  
+if __name__ == "__main__":
+   main_ground_ctrl()
+```
+Finally, as you can see there is a function `main_ground_ctrl()` that calls a bunch of internal functions inside `groundctrl.py`, which we omit for the sake of simplicity (we hope). To execute the `groundctrl.py` module, similarly to above you use the command
 
 ```
 python -m space_oddity.groundcontrol.groundctrl
 ```
+Do you see the pattern? it is `python -m <package-name>.<subpackage-name>.<module-name>`. That's essentially the way to execute individual modules in your Python package. It's very useful for testing.
