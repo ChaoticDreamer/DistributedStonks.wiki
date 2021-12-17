@@ -250,7 +250,7 @@ To avoid this error do either an _absolute import_ (discussed above) or the _rel
 ## Executing a Python Package
 Now we are going to demonstrate how to execute a Python package as well as run sub-package modules for testing.  One very important point to know is that where you run the code or module matters especially if one of the subpackage modules does a relative import.  If you launch the Python interpreter `python module` while inside the subpackage directory containing the module, the Python interpreter will not know that the module is part of a package.
 
-We are going to break this all down with a demo.  In this example, we have a Python package called `space_oddity`. At the top-level, there is a file called `space_oddity_main.py`, which is the main module. This package also contains three sub-package modules `astronaut`, `groundcontrol`, `spaceship`. Each contains their own modules. The tree structure is shown below:
+We are going to break this all down with a demo. But, note we will not present all the lines of the code in this example.  Let's say we are developing a Python package called `space_oddity`. At the top-level, there is a file called `space_oddity_main.py`, which is the main module. This package also contains three sub-package modules `astronaut`, `groundcontrol`, `spaceship`. Each contains their own modules. The tree structure is shown below:
 
 ```
 space_oddity
