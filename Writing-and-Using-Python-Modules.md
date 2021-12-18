@@ -394,7 +394,7 @@ python -m space_oddity.groundcontrol.groundctrl
 ```
 Do you see the pattern? it is `python -m <package-name>.<subpackage-name>.<module-name>`. That's essentially the way to execute individual modules in your Python package. It's very useful for testing.
 
-Alright, so that's the gist of creating, importing and executing Python modules and packages.  It will take some practice to get accustomed to the Python syntax.  In case you're wondering the last example was inspired by the lyrics of David Bowie's _Space Oddity_. It was fun practice.  If you want to get extra practice in modular programming in Python and can't come up with any applications, pick your favourite song and try creating a Python package from it.  
+Alright, so that's the gist of creating, importing and executing Python modules and packages.  It will take some practice to get accustomed to the Python syntax.  In case you're wondering the last example was inspired by the lyrics of David Bowie's _Space Oddity_. It was fun practice.  If you want to get extra practice in modular programming in Python and can't come up with any applications, pick a song or story and try creating a Python package from it.  
 
 Lastly, we want to emphasize there is more to modular programming in Python than covered in this tutorial.  For example, there are other methods to inform the Python interpreter of the location modules in the Python directory by updating the `sys.path` (mentioned earlier) or creating a `setup.py` script.  Also, we did not cover packaging a Python project (explained [here](https://packaging.python.org/en/latest/tutorials/packaging-projects/) in the Python documentation). These are tutorials for another day. :) 
 
