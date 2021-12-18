@@ -66,7 +66,7 @@ However, as the Python program grows it may happen that different modules contai
 
 # Importing a Module into another Module
 
-In the previous section, we saw how to import a module in an interactive Python session.  As mentioned earlier, a module, itself, can import other modules.  When importing other modules it is customary (although not necessary) to list all import statements at the beginning of a module.   We will illustrate this in the next example, where we will write two modules and one imports the contents of another.  We will also demonstrate how to run a module independently. The first module named `user_greetings.py` has the function
+In the previous section, we saw how to import a module in an interactive Python session.  As mentioned earlier, a module, itself, can import other modules.  When importing other modules it is customary (although not necessary) to list all import statements at the beginning of a module.   We will illustrate this in the next example, where we will write two modules and one imports the contents of another.  We will also demonstrate how to run a module independently. The first module named `user_greetings.py` contains the function `welcome_user()` shown below
 
 ```python
 """ Module user_greetings.py """
@@ -75,7 +75,7 @@ def welcome_user(name):
 	print("Welcome, {}!".format(name))
 ```
 
-that accepts a `str` argument `name` and returns the message `Welcome, {name}!`. So if `name="Karen"` the return message would be: `Welcome, Karen!`.  You can test this module directly by adding an additional line to call the function, e.g. `welcome_user("Karen")`.  A better and safer approach is to add the conditional `if __name__ == "__main__":` somewhere at the bottom of your module. Then call the function like shown below: 
+that accepts a `str` argument `name` and returns the message `Welcome, {name}!`. So if `name="Karen"` the return message would be: `Welcome, Karen!`.  You can test this module directly by adding an additional line to call the function, e.g. `welcome_user("Karen")`.  A better and safer approach is to add the conditional `if __name__ == "__main__":` somewhere at the bottom of your module. Then call the function like this: 
 
 ```python
 """ Module user_greetings.py """
@@ -86,7 +86,7 @@ def welcome_user(name):
 if __name__ == "__main__":
 	welcome_user("Karen")
 ```
-As explained in [stack overflow](https://stackoverflow.com/questions/419163/what-does-if-name-main-do), the conditional at the bottom prevents the script being run unintentionally.  It also provides a way to do some quick checks of program; although the proper way to test a module is to write a separate `tests` module for performing tests (a topic to be covered soon!). 
+As explained in [stack overflow](https://stackoverflow.com/questions/419163/what-does-if-name-main-do), the conditional at the bottom prevents the script from being run unintentionally.  It also provides a way to do some quick checks of the program. Although the proper way to test a module is to write a separate `tests` module for performing tests (a topic to be covered soon!). 
 
 So, you can treat the module as though it were the main program and run it with the command
 
@@ -139,7 +139,7 @@ There is quite a bit to unpack here. The class `UserInfo` consists of two method
 
 The first method `__init__` is a [Python class constructor](https://www.askpython.com/python/oops/python-class-constructor-init-function). It accepts three arguments: `self`, `first_name`, and `last_name`.  The first argument `self` refers to the object being created in the instantiation. The remaining arguments `first_name` and `last_name` are by default set to `None`; they will later be updated when the user has entered his/her/their full name.  
 
-The second method `get_fullname()` has a single argument `self` which again refers to the object, and binds the object instance to this method. Inside the second method the user is prompted with the [input](https://www.geeksforgeeks.org/taking-input-in-python/) function to enter their first and last names. This string is assigned to the variable `fullname`. Assuming a space separation between first and last names, the `split()` method is used to partition the string and store the result in the list `names`. There is a conditional to evaluate the size of the `names` (i.e. whether it contains two items: `names[0]` and `names[1]` for first and last names, respectively).  If true, then assign these values to the Class attributes `self.first_name` and `self.last_name`.  Then call the `welcome_user()` method from the module `user_greetings` by referencing the name of the module first `user_greetings.welcome_user(self.first_name)` providing the `self.first_name` as an argument. This should return the `Welcome, {self.first_name}!` message. If not true, then return the message `"You have provided an invalid entry."`
+The second method `get_fullname()` has a single argument `self` which again refers to the object, and binds the object instance to this method. Inside the second method the user is prompted with the [input](https://www.geeksforgeeks.org/taking-input-in-python/) function to enter their first and last names. This string is assigned to the variable `fullname`. Assuming a space separation between first and last names, the `split()` method is used to partition the string and store the result in the list `names`. There is a conditional to evaluate the size of the `names` (i.e. whether it contains two items: `names[0]` and `names[1]` for first and last names, respectively).  If _True_, then assign these values to the Class attributes `self.first_name` and `self.last_name`.  Then call the `welcome_user()` method from the module `user_greetings` by referencing the name of the module first `user_greetings.welcome_user(self.first_name)` providing the `self.first_name` as an argument. This should return the `Welcome, {self.first_name}!` message. If _False_, then return the message `"You have provided an invalid entry."`
 
 At the bottom of the module, you see the `if __name__ == "__main__"` in order to run the `user_info.py` module as a program.  There are two commands for the class instantiation and to prompt the user for the full name.
 
