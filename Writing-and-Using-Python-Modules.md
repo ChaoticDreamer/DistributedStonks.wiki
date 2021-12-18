@@ -23,7 +23,7 @@ You can add more content to a python module such as variables (e.g. strings, lis
 
 # Importing a Python Module
 
-For the first example of importing a python module, let's open a Python Interpreter (e.g. python or ipython) to run an interactive Python session.  At the command prompt, import the module `module_greetings.py` by typing 
+For the first example of importing a Python module, let's open a Python Interpreter (e.g. python or ipython) to run an interactive Python session.  At the command prompt, import the module `module_greetings.py` by typing 
 
 ```python
 >>> import module_greetings
