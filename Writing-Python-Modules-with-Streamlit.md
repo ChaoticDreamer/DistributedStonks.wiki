@@ -1,5 +1,4 @@
-Here you will learn how to write and import custom Python modules with [Streamlit](https://streamlit.io), an open source Python framework that enables the building of web applications with basically little-to-no effort.
-
+Here you will learn how to write and import custom Python modules with [Streamlit](https://streamlit.io), an open source Python framework that enables the building of web applications with basically little-to-no effort.  If you're new to the concept of modular programming in Python,  I recommend checking out the other tutorial in the DS wiki: [Writing and Using Python Modules](https://github.com/ChaoticDreamer/DistributedStonks/wiki/Writing-and-Using-Python-Modules) that explains in general how to write and import Python modules and packages. Modular programming with Streamlit differs slightly from the general method in Python leading to incompatibility issues. It is for this reason there are two separate tutorials.  
 
 
 # Distributed Stonks Project Structure
