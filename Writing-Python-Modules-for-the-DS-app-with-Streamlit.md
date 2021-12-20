@@ -41,7 +41,7 @@ The second folder titled `ds_app` is a Python software package and the primary f
 
 The third folder named `examples` is simply a folder containing various example test python scripts used to build prototypes for a stock evaluator with Streamlit. The `subfolder` labelled `myconfig` which contains a `.py` file is a module that is used in `test_streamlit.py` to test module imports.
 
-The project has a few missing items to be added shortly.  For example, we soon add a fourth folder labelled `tests`.  The purpose of the `tests` folder is store all of the unit tests for each of the modules in the `ds_app`.  To deploy the DS web application with Streamlit Cloud requires adding a `requirements.txt` listing Python dependencies (e.g. `numpy`, `pandas`, etc.).
+The project has a few missing items to be added shortly.  For example, we soon add a fourth folder labelled `tests`.  The purpose of the `tests` folder is store all of the unit tests for each of the modules in the `ds_app`.  To deploy the DS web application with Streamlit Cloud requires adding a `requirements.txt` listing Python dependencies (e.g. `numpy`, `pandas`, etc.).  These are on our list of "To-Dos".
 
 In the next section, we will take a closer look at the `ds_app` Python package developed using Streamlit. 
 
