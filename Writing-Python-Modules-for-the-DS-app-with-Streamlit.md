@@ -37,7 +37,7 @@ DistributedStonks
 ```
 The first folder labelled `architecture` contains two files: `subsystem_architecture.key` and `subsystem_architecture.pdf`, which is a diagram showing the primary software components used to run the software commonly referred to as Tech Stack.
 
-The second folder titled `ds_app` is a Python software package and the primary focus for this tutorial. It contains three sub-packages: `risk`, `stock`, and `ui`  for the various feature components of the DS web app. All of the software content for the web application will be stored in this package.  It is this directory which will be deployed when launching the application. In the next section, we will discuss its file structure and content in finer detail.
+The second folder titled `ds_app` is a Python software package and the primary focus for this tutorial. It contains three sub-packages: `risk`, `stock`, and `ui` for the various feature components of the DS web app. All of the software content for the web application will be stored in this package.  It is this directory which will be deployed when launching the application. In the next section, we will discuss its file structure and content in finer detail.
 
 The third folder named `examples` is simply a folder containing various example test python scripts used to build prototypes for a stock evaluator with Streamlit. The `subfolder` labelled `myconfig` which contains a `.py` file is a module that is used in `test_streamlit.py` to test module imports.
 
@@ -46,3 +46,24 @@ The project has a few missing items to be added shortly.  For example, we soon a
 In the next section, we will take a closer look at the `ds_app` Python package developed using Streamlit. 
 
 # Building the `ds_app` Python Package with Streamlit
+Focusing in on the `ds_app`, we shall now discuss its the package contents in more detail. We start at the top-level in the ds_app tree diagram which we re-display below. 
+
+```
+ds_app
+├── __init__.py
+├── ds_streamlit.py
+├── risk
+│   ├── __init__.py
+│   ├── risk_beta.py
+│   └── risk_fairvalue.py
+├── stock
+│   ├── __init__.py
+│   └── yahoo_finance.py
+└── ui
+    ├── __init__.py
+    ├── user_error500.py
+    └── user_interface.py
+```
+
+Here we see two Python scripts: an empty `__init__.py` and the Python script `ds_streamlit.py`.
+If you're familiar with building Python packages, you'll know that the presence of empty `__init__.py` scripts in each module is to notify the Python interpreter that the module is a Python package.  The second script launches the web application for the risk evaluation. 
