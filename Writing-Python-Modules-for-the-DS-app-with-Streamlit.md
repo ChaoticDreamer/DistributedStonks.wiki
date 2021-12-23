@@ -66,4 +66,41 @@ ds_app
 ```
 
 Here we see two Python scripts: an empty `__init__.py` and the Python script `ds_streamlit.py`.
-If you're familiar with building Python packages, you'll know that the presence of empty `__init__.py` scripts in each module is to notify the Python interpreter that the module is a Python package.  The second script launches the web application for the risk evaluation. 
+If you're familiar with building Python packages, you'll know that the presence of empty `__init__.py` scripts in each module is to notify the Python interpreter that the module is a Python package.  The second script launches the web application for the risk evaluation. Let's take a look at its contents below.
+
+```python
+# This file is part of ds_app.
+#
+# Developed for the Code With Me Distributed Stonks Project.
+#
+import streamlit as st
+import ui.user_interface as ui
+
+HTML = """<!DOCTYPE html>
+<html>
+<head>
+<title>Code_With_Me Using Python</title>
+<style>
+    h1{
+        text-align: center;
+    }
+    img {
+        width:100%;
+        height:100%;
+    }
+</style
+</head>
+<h1>
+    <i>
+        <font size="9" face ="verdana" color ="lightblue" margin:5px>Distributed Stoncks </br> Risk Evaluator</font>
+    </i>
+</h1>
+<img src="https://res.cloudinary.com/emerline/image/upload/v1605796379/zj4tre4h0yf3eefwg8u7.jpg" alt="res.cloudinary.com">
+</body>
+</html>"""
+
+st.write(HTML,unsafe_allow_html=True)
+
+if __name__ == "__main__":
+   ui.get_ticker_input()
+```
