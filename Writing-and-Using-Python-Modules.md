@@ -121,10 +121,8 @@ class UserInfo():
  
       if len(names)==2:
          self.first_name = names[0]
-         self.last_name = names[1]
-   
-         user_greetings.welcome_user(self.first_name)
-         
+         self.last_name = names[1]  
+         user_greetings.welcome_user(self.first_name)       
       else:
          print("You have provided an invalid entry.")
 
